@@ -1,0 +1,147 @@
+{%- liquid
+  assign j = metaobject
+  if j == blank
+    assign j = job
+  endif
+  assign handle = j.handle | default: j.title | handleize
+-%}
+<section class="jd section">
+  <span class="jd__grid" aria-hidden="true"></span>
+  <div class="wrap jd__wrap">
+    <a class="link-sweep jd__back" href="/pages/jobs">
+      <span class="arrow arrow--back" aria-hidden="true">&larr;</span>{{ 'jobs.back' | t }}
+    </a>
+
+    <header class="jd__head" data-reveal="up">
+      <div class="jc__tags jd__tags">
+        {%- if j.category != blank -%}<span class="tag">{{ j.category }}</span>{%- endif -%}
+        {%- if j.is_urgent -%}<span class="tag tag--urgent"><span class="dot" aria-hidden="true"></span>{{ 'jobs.urgent' | t }}</span>{%- endif -%}
+      </div>
+      <h1 class="jd__h1">{{ j.title }}</h1>
+      <dl class="jd__meta">
+        {%- if j.location != blank -%}
+          <div class="jd__fact hov" data-reveal="up" data-reveal-delay="0" style="--i: 0">
+            <span class="icon-badge icon-badge--sm">{% render 'icon', icon: 'map-pin', size: 17 %}</span>
+            <dt>{{ 'jobs.location' | t }}</dt>
+            <dd>{{ j.location }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if j.employment_type != blank -%}
+          <div class="jd__fact hov" data-reveal="up" data-reveal-delay="70" style="--i: 1">
+            <span class="icon-badge icon-badge--sm">{% render 'icon', icon: 'clock', size: 17 %}</span>
+            <dt>{{ 'jobs.employment_type' | t }}</dt>
+            <dd>{{ j.employment_type }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if j.pay != blank -%}
+          <div class="jd__fact hov" data-reveal="up" data-reveal-delay="140" style="--i: 2">
+            <span class="icon-badge icon-badge--sm">{% render 'icon', icon: 'currency-circle-dollar', size: 17 %}</span>
+            <dt>{{ 'jobs.pay' | t }}</dt>
+            <dd>{{ j.pay }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if j.openings != blank -%}
+          <div class="jd__fact hov" data-reveal="up" data-reveal-delay="210" style="--i: 3">
+            <span class="icon-badge icon-badge--sm">{% render 'icon', icon: 'briefcase', size: 17 %}</span>
+            <dt>{{ 'jobs.openings' | t }}</dt>
+            <dd>{{ j.openings }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if j.ticket_level != blank -%}
+          <div class="jd__fact hov" data-reveal="up" data-reveal-delay="280" style="--i: 4">
+            <span class="icon-badge icon-badge--sm">{% render 'icon', icon: 'certificate', size: 17 %}</span>
+            <dt>{{ 'jobs.ticket_level' | t }}</dt>
+            <dd>{{ j.ticket_level }}</dd>
+          </div>
+        {%- endif -%}
+      </dl>
+    </header>
+
+    <div class="jd__body" data-reveal="up">
+      <h2 class="t-h3">{{ 'jobs.about_role' | t }}</h2>
+      <div class="prose">{{ j.description }}</div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": {{ j.title | json }},
+  "description": {{ j.description | strip_html | json }},
+  "employmentType": {{ j.employment_type | default: 'FULL_TIME' | json }},
+  "hiringOrganization": { "@type": "Organization", "name": "Be Recruited", "sameAs": "https://berecruited.ca" },
+  "jobLocation": {
+    "@type": "Place",
+    "address": { "@type": "PostalAddress", "addressLocality": {{ j.location | json }}, "addressRegion": "AB", "addressCountry": "CA" }
+  },
+  "occupationalCategory": {{ j.category | json }},
+  "directApply": true
+}
+</script>
+
+{% stylesheet %}
+.jd { position: relative; isolation: isolate; overflow: hidden; padding-top: calc(72px + clamp(2.5rem, 6vw, 5rem)); }
+.jd__wrap { max-width: 980px; }
+.jd__back { font-size: 0.875rem; color: var(--color-ink-muted); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); display: inline-flex; }
+.jd__back:hover .arrow--back { transform: translateX(-5px); }
+.jd__head { display: grid; gap: 1.25rem; }
+.jd__tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.jd__h1 { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem); }
+/* survey grid behind the posting head, the same ground as the page heroes */
+.jd__grid {
+  position: absolute; inset: 0 0 auto; height: 420px; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(26,43,31,0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26,43,31,0.09) 1px, transparent 1px);
+  background-size: 68px 68px;
+  -webkit-mask-image: radial-gradient(74% 86% at 22% 30%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(74% 86% at 22% 30%, #000 0%, transparent 72%);
+  animation: jd-grid 13s linear infinite;
+}
+@keyframes jd-grid { to { background-position: 68px 68px, 68px 68px; } }
+
+/* separated fact cards, each led by the shared icon badge */
+.jd__meta {
+  display: grid; gap: clamp(0.75rem, 1.5vw, 1rem); margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.jd__fact {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border); border-radius: var(--radius-card);
+  padding: 1.1rem 1.25rem; display: grid; gap: 0.3rem; align-content: start;
+  transition: transform var(--dur-hover) var(--ease-hover),
+              border-color var(--dur-hover) var(--ease-hover),
+              box-shadow var(--dur-hover) var(--ease-hover);
+}
+.jd__fact:hover {
+  transform: translateY(-4px); border-color: var(--color-brand);
+  box-shadow: 0 20px 44px -28px rgba(18, 26, 20, 0.45);
+}
+.jd__fact .icon-badge { margin-bottom: 0.45rem; }
+.jd__meta dt { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-faint); }
+.jd__meta dd { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+
+/* the back link reads as a control, matching the pill system */
+.jd__back {
+  align-items: center; gap: 0.5rem; padding: 0.45rem 0.95rem;
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill);
+  transition: border-color var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover);
+}
+.jd__back:hover { border-color: var(--color-brand); color: var(--color-brand); }
+
+@media (prefers-reduced-motion: reduce) { .jd__grid { animation: none; } }
+.jd__body { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.25rem; }
+
+.prose { max-width: 68ch; display: grid; gap: 1rem; color: var(--color-ink-muted); }
+.prose p { line-height: 1.7; }
+.prose h2, .prose h3 { color: var(--color-ink); margin-top: 0.75rem; }
+.prose ul { display: grid; gap: 0.5rem; padding-left: 1.1rem; list-style: disc; }
+.prose a { color: var(--color-brand); text-decoration: underline; text-underline-offset: 2px; }
+.prose strong { color: var(--color-ink); }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Job detail", "settings": [], "presets": [{ "name": "Job detail" }] }
+{% endschema %}

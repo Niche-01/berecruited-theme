@@ -1,0 +1,96 @@
+<footer class="ftr ambient" role="contentinfo">
+  <hr class="arc-rule" aria-hidden="true">
+  <div class="wrap ftr__inner">
+    <div class="ftr__brand" data-reveal="up">
+      {%- if settings.logo -%}
+        <img class="ftr__logo" src="{{ settings.logo | image_url: width: 600 }}" width="239" height="56" alt="Be Recruited">
+      {%- else -%}
+        <img class="ftr__logo" src="{{ 'logo-berecruited-full.png' | asset_url }}"
+             srcset="{{ 'logo-berecruited-full.png' | asset_url }} 1x, {{ 'logo-berecruited-full@2x.png' | asset_url }} 2x, {{ 'logo-berecruited-full@3x.png' | asset_url }} 3x"
+             width="239" height="56" alt="Be Recruited, professional trades recruitment" loading="lazy">
+      {%- endif -%}
+      <p class="t-body ftr__tagline">{{ settings.tagline }}</p>
+      <a class="link-sweep" href="{{ settings.parent_company_url }}" target="_blank" rel="noopener">
+        {{ 'footer.parent' | t }}<span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+
+    <nav class="ftr__col" aria-labelledby="ftr-nav" data-reveal="up">
+      <h2 class="t-mono" id="ftr-nav">{{ 'footer.navigate' | t }}</h2>
+      <ul>
+        <li><a class="link-sweep" href="/pages/for-contractors">{{ 'nav.contractors' | t }}</a></li>
+        <li><a class="link-sweep" href="/pages/for-tradespeople">{{ 'nav.tradespeople' | t }}</a></li>
+        <li><a class="link-sweep" href="/pages/jobs">{{ 'footer.jobs' | t }}</a></li>
+        <li><a class="link-sweep" href="/pages/trades">{{ 'footer.trades' | t }}</a></li>
+        <li><a class="link-sweep" href="/blogs/insights">{{ 'footer.blog' | t }}</a></li>
+        <li><a class="link-sweep" href="/pages/about">{{ 'nav.about' | t }}</a></li>
+        <li><a class="link-sweep" href="/pages/contact">{{ 'nav.contact' | t }}</a></li>
+      </ul>
+    </nav>
+
+    <div class="ftr__col" data-reveal="up">
+      <h2 class="t-mono">{{ 'footer.contact' | t }}</h2>
+      <ul>
+        <li><button class="link-sweep" type="button" data-chat-open>{{ 'footer.chat' | t }}</button></li>
+        <li><a class="link-sweep" href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>
+        <li><span class="t-body">{{ settings.contact_city }}</span></li>
+      </ul>
+    </div>
+
+    <div class="ftr__col" data-reveal="up">
+      <h2 class="t-mono">{{ 'footer.legal' | t }}</h2>
+      <ul>
+        <li><a class="link-sweep" href="/pages/privacy">{{ 'footer.privacy' | t }}</a></li>
+        <li><a class="link-sweep" href="/pages/terms">{{ 'footer.terms' | t }}</a></li>
+        <li><a class="link-sweep" href="/sitemap.xml">{{ 'footer.sitemap' | t }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap ftr__base">
+    <span class="ftr__copy">
+      {{ 'footer.built_by' | t }}
+      <a class="link-sweep" href="{{ settings.builder_url }}" target="_blank" rel="noopener">{{ 'footer.builder' | t }}</a>
+      {{ 'footer.copyright' | t }}
+    </span>
+  </div>
+</footer>
+
+{% stylesheet %}
+.ftr { background: var(--color-surface-sunk); padding-top: 1px; }
+.ftr__inner {
+  display: grid; gap: clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+@media (min-width: 720px) { .ftr__inner { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .ftr__inner { grid-template-columns: 1.6fr 1fr 1fr 0.8fr; } }
+.ftr__logo { height: 54px; width: auto; }
+.ftr__tagline { margin-top: 1rem; max-width: 42ch; font-size: 0.9375rem; }
+.ftr__brand .link-sweep { margin-top: 1.25rem; font-size: 0.875rem; }
+.ftr__col h2 { margin-bottom: 1.1rem; }
+.ftr__col ul { display: grid; gap: 0.7rem; }
+/* footer links sat at 23-25px tall; give every one a 28px hit area so they
+   clear the WCAG 2.5.8 minimum with room to spare on a phone. */
+.ftr__col ul a, .ftr__col ul button, .ftr__brand .link-sweep {
+  display: inline-flex; align-items: center; min-height: 28px;
+}
+.ftr__col a, .ftr__col button, .ftr__col span { font-size: 0.9375rem; }
+.ftr__copy { max-width: 62ch; }
+/* the agency credit is a standalone link in a flex row, so the WCAG 2.5.8
+   "inline in a sentence" exception does not cover it: give it a real target. */
+.ftr__base > a { display: inline-flex; align-items: center; min-height: 28px; }
+.ftr__copy a { color: var(--color-ink-muted); }
+.ftr__copy a:hover { color: var(--color-brand); }
+.ftr__base {
+  display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between;
+  /* the chat launcher is fixed to the bottom-right, so the last row needs
+     clearance or the credit sits underneath it at full scroll */
+  padding-block: 1.5rem; padding-bottom: calc(1.5rem + 4.5rem);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8125rem; color: var(--color-ink-faint);
+}
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Footer", "settings": [], "blocks": [] }
+{% endschema %}

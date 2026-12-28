@@ -1,0 +1,289 @@
+/* ==========================================================================
+   Be Recruited - motion primitives
+   Every primitive: transform/opacity only, and every one has a
+   prefers-reduced-motion fallback that snaps to the resting state.
+   ========================================================================== */
+
+/* ---- 1. scroll reveal (snippets/reveal.liquid) ---- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition:
+    opacity var(--dur-enter) var(--ease-enter),
+    transform var(--dur-enter) var(--ease-enter);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+[data-reveal="left"] { transform: translateX(-36px); }
+[data-reveal="right"] { transform: translateX(36px); }
+[data-reveal="scale"] { transform: scale(0.94); }
+/* Wipe with mask-size, not clip-path. A clip-path on the observed element
+   shrinks its intersection rect to zero, so IntersectionObserver never fires
+   and the element stays hidden forever. Masks do not affect the rect. */
+[data-reveal="mask"] {
+  opacity: 1; transform: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 0 100%);
+          mask-image: linear-gradient(90deg, #000 0 100%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 0% 100%;     mask-size: 0% 100%;
+  transition: -webkit-mask-size 900ms var(--ease-enter) var(--reveal-delay, 0ms),
+                      mask-size 900ms var(--ease-enter) var(--reveal-delay, 0ms);
+}
+[data-reveal="mask"].is-visible { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+
+/* keyboard safety: an un-revealed block must not hold focus */
+[data-reveal]:not(.is-visible) { visibility: hidden; }
+[data-reveal].is-visible { visibility: visible; }
+
+/* ---- 2. line mask reveal for headlines ---- */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.line-mask > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 980ms var(--ease-enter);
+  transition-delay: calc(var(--line-i, 0) * 110ms);
+}
+.is-visible .line-mask > span, .line-mask.is-visible > span { transform: translateY(0); }
+
+/* ---- 3. word reveal ---- */
+.word-reveal > .word {
+  display: inline-block;
+  opacity: 0; transform: translateY(0.5em);
+  transition: opacity 620ms var(--ease-enter), transform 620ms var(--ease-enter);
+  transition-delay: calc(var(--word-i, 0) * 44ms);
+}
+.is-visible .word-reveal > .word { opacity: 1; transform: none; }
+
+/* ---- 4. marquee ---- */
+.marquee {
+  display: flex; overflow: hidden; user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee__track {
+  /* no min-width: stretching a short track to 100% packs the items left and
+     leaves a void at the seam. Natural width + enough copies loops cleanly. */
+  display: flex; flex: none; gap: clamp(1.5rem, 4vw, 3.5rem); padding-right: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  animation: marquee-run var(--marquee-dur, 38s) linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track,
+.marquee.is-paused .marquee__track { animation-play-state: paused; }
+@keyframes marquee-run { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+/* ---- 4b. status pip: a slow blink on a mono label ---- */
+@keyframes hero-pip { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+/* ---- 4c. photo plate: push-in drift + the weld-arc light sweep ----
+   Shared by both heroes and the parallax band so the ambient motion of every
+   photographic plate on the site is the same gesture. The host element must
+   clip (overflow:hidden) or the scaled image escapes its plate. */
+.plate-drift { animation: plate-drift 13s var(--ease-hover) infinite alternate; will-change: transform; }
+@keyframes plate-drift {
+  from { transform: scale(1.05) translate3d(2%, 1%, 0); }
+  to   { transform: scale(1.16) translate3d(-3%, -2%, 0); }
+}
+.plate-sweep {
+  position: absolute; inset: -25% -45%; pointer-events: none;
+  background: linear-gradient(104deg,
+    transparent 38%,
+    rgba(255,255,255,0.30) 45%,
+    rgba(255,240,196,0.80) 49%,
+    rgba(184,149,42,0.78) 50%,
+    rgba(255,240,196,0.80) 51%,
+    rgba(255,255,255,0.30) 55%,
+    transparent 62%);
+  filter: blur(9px);
+  transform: translate3d(-105%, 0, 0);
+  animation: plate-sweep 5.5s linear infinite;
+  will-change: transform;
+}
+@keyframes plate-sweep {
+  0%        { transform: translate3d(-105%, 0, 0); }
+  42%, 100% { transform: translate3d(105%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate-drift { animation: none; }
+  .plate-sweep { display: none; }
+}
+
+/* ---- 4d. icon badge ----------------------------------------------------
+   One shape for every icon on the site: a brick-tinted disc that lands with a
+   small rotate-in when its block reveals, then keeps a slow halo so the page
+   is never completely still. Put --i on each badge for the stagger, and .hov
+   on whatever ancestor should drive the hover state. */
+.icon-badge {
+  --badge: 44px;
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: var(--badge); height: var(--badge); border-radius: var(--radius-pill);
+  color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 24%, transparent);
+  transform: scale(0.55) rotate(-14deg); opacity: 0;
+  transition: transform 580ms var(--ease-enter), opacity 460ms var(--ease-enter),
+              background-color var(--dur-hover) var(--ease-hover),
+              color var(--dur-hover) var(--ease-hover),
+              box-shadow var(--dur-hover) var(--ease-hover);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.is-visible .icon-badge, .icon-badge.is-visible { transform: none; opacity: 1; }
+.icon-badge::after {
+  content: ''; position: absolute; inset: -5px; border-radius: inherit; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--color-brand) 45%, transparent);
+  opacity: 0; animation: badge-halo 4.2s var(--ease-enter) infinite;
+  animation-delay: calc(var(--i, 0) * 460ms);
+}
+@keyframes badge-halo {
+  0%   { transform: scale(0.8);  opacity: 0; }
+  35%  { opacity: 0.5; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+.icon-badge svg { transition: transform var(--dur-hover) var(--ease-hover); }
+.hov:hover .icon-badge, .icon-badge:hover {
+  background: var(--color-brand); color: var(--color-on-brand);
+  box-shadow: inset 0 0 0 1px var(--color-brand), 0 10px 22px -12px rgba(136,26,26,0.7);
+}
+.hov:hover .icon-badge svg, .icon-badge:hover svg { transform: scale(1.14) rotate(5deg); }
+.icon-badge--sm { --badge: 34px; }
+
+/* ---- 4e. tick list: the same disc at bullet scale ---- */
+.ticks { display: grid; gap: 0.55rem; }
+.ticks li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.65rem; align-items: start;
+  font-size: 0.9375rem; color: var(--color-ink-muted);
+}
+.tick {
+  width: 21px; height: 21px; margin-top: 0.08rem; flex: none;
+  display: grid; place-items: center; border-radius: var(--radius-pill);
+  color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 12%, transparent);
+  transform: scale(0.3); opacity: 0;
+  transition: transform 520ms var(--ease-enter), opacity 400ms var(--ease-enter),
+              background-color var(--dur-hover) var(--ease-hover),
+              color var(--dur-hover) var(--ease-hover);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.is-visible .tick { transform: none; opacity: 1; }
+.ticks li:hover .tick { background: var(--color-brand); color: var(--color-on-brand); }
+
+/* ---- 4f. arc border: the weld arc orbiting a card edge ----
+   Shared by every card surface so the shape system stays one system. */
+@property --arc-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes arc-orbit { to { --arc-a: 360deg; } }
+.arc-border { position: relative; }
+.arc-border::after {
+  content: ''; position: absolute; inset: 0; z-index: 2;
+  border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--arc-a),
+    transparent 0 58%,
+    rgba(var(--brick-rgb), 0.85) 72%,
+    var(--color-heat) 82%,
+    transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.75;
+  animation: arc-orbit 7s linear infinite;
+  transition: opacity var(--dur-hover) var(--ease-hover);
+}
+.arc-border:nth-child(even)::after { animation-delay: -3.5s; }
+.arc-border:hover::after { opacity: 1; animation-duration: 2.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-badge, .tick { transform: none !important; opacity: 1 !important; transition: none; }
+  .icon-badge::after { display: none; }
+  .arc-border::after { animation: none; }
+}
+
+/* ---- 5. ambient drift (dark sections only) ---- */
+/* overflow:hidden is load-bearing: ::before is inset -25% and rotates, so
+   without it the drift leaks past the section and inflates page scrollHeight
+   (a blank strip under the footer, which is the last .ambient element). */
+.ambient { position: relative; isolation: isolate; overflow: hidden; }
+.ambient::before {
+  content: ''; position: absolute; inset: -25%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(44% 44% at 16% 20%, rgba(var(--brick-rgb), 0.07), transparent 72%),
+    radial-gradient(48% 48% at 84% 70%, rgba(var(--gold-rgb), 0.10), transparent 72%),
+    radial-gradient(40% 40% at 56% 112%, rgba(33, 107, 49, 0.07), transparent 72%);
+  animation: drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes drift {
+  from { transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1); }
+  to   { transform: translate3d(3%, 2%, 0) rotate(4deg) scale(1.08); }
+}
+
+/* ---- 6. counters ---- */
+.counter { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---- 7. progress line (process steps) ---- */
+.track-line {
+  position: absolute; background: var(--color-border);
+  overflow: hidden;
+}
+.track-line::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(var(--color-brand), var(--color-heat));
+  transform: scaleY(var(--track-progress, 0)); transform-origin: top;
+}
+
+/* ---- 8. parallax layers ---- */
+.parallax { position: relative; overflow: hidden; }
+.parallax__layer { position: absolute; inset: -12% 0; will-change: transform; }
+.parallax__layer img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- 9. magnetic CTA (desktop pointer only) ---- */
+.magnetic { will-change: transform; }
+
+/* ---- 10. tilt card ---- */
+.tilt { transform-style: preserve-3d; transition: transform 420ms var(--ease-hover); }
+
+/* ---- 11. image scale-on-scroll ---- */
+.zoom-frame { overflow: hidden; }
+.zoom-frame img { transform: scale(1.12); transition: transform 1200ms var(--ease-enter); will-change: transform; }
+.is-visible .zoom-frame img, .zoom-frame.is-visible img { transform: scale(1); }
+.zoom-frame--hover img { transition: transform 700ms var(--ease-hover); transform: scale(1); }
+.zoom-frame--hover:hover img { transform: scale(1.06); }
+
+/* ---- 12. SVG icon draw ---- */
+.icon-draw path, .icon-draw line, .icon-draw circle, .icon-draw polyline, .icon-draw rect {
+  stroke-dasharray: var(--len, 200); stroke-dashoffset: var(--len, 200);
+  transition: stroke-dashoffset 1100ms var(--ease-enter) var(--reveal-delay, 0ms);
+}
+.is-visible .icon-draw path, .is-visible .icon-draw line, .is-visible .icon-draw circle,
+.is-visible .icon-draw polyline, .is-visible .icon-draw rect { stroke-dashoffset: 0; }
+
+/* ==========================================================================
+   Reduced motion: hard stop. Everything snaps to its resting state.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal], [data-reveal="left"], [data-reveal="right"], [data-reveal="scale"] {
+    opacity: 1 !important; transform: none !important; visibility: visible !important;
+  }
+  [data-reveal="mask"] { -webkit-mask-image: none !important; mask-image: none !important; }
+  .line-mask > span, .word-reveal > .word { transform: none !important; opacity: 1 !important; }
+  .ambient::before { animation: none !important; }
+  .marquee__track { animation: none !important; }
+  .marquee { -webkit-mask-image: none; mask-image: none; overflow-x: auto; }
+  .zoom-frame img { transform: none !important; }
+  .icon-draw path, .icon-draw line, .icon-draw circle, .icon-draw polyline, .icon-draw rect { stroke-dashoffset: 0 !important; }
+  .arc-rule::after { display: none; }
+  .tag--urgent .dot { animation: none !important; }
+  .t-mark::after { transform: scaleX(1) !important; }
+  .parallax__layer { transform: none !important; }
+}
+
+/* touch devices: parallax is static, it janks and drains battery */
+@media (hover: none) {
+  .parallax__layer { position: absolute; inset: 0; transform: none !important; }
+}

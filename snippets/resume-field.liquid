@@ -1,0 +1,41 @@
+{%- comment -%}
+  Resume attachment.
+
+  Shopify's {% form 'contact' %} is text-only; it cannot carry a file. Rather
+  than ship an input that drops files on the floor, the control adapts to the
+  `resume_mode` theme setting:
+
+    mailto   - no file input at all. The field explains the email route.
+    app      - file input posts to a form app endpoint.
+    endpoint - file input posts to a custom upload handler.
+
+  In both upload modes the endpoint must do its own type and size validation;
+  the checks in forms.js are UX, not a trust boundary.
+{%- endcomment -%}
+{%- liquid
+  assign mode = settings.resume_mode | default: 'mailto'
+  assign maxmb = settings.resume_max_mb | default: '5'
+-%}
+
+{%- if mode == 'mailto' or settings.resume_endpoint == blank -%}
+  <div class="field">
+    <label>{{ 'forms.resume' | t }}</label>
+    <p class="form-note">{{ 'forms.resume_email_fallback' | t }}</p>
+    <a class="link-sweep" href="mailto:{{ settings.contact_email }}?subject={{ subject | default: 'Resume' | url_encode }}">
+      {{ settings.contact_email }}<span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+{%- else -%}
+  <div class="field">
+    <label for="resume-{{ uid }}">{{ 'forms.resume' | t }}</label>
+    <div class="dropzone" data-dropzone tabindex="0" role="button"
+         aria-describedby="resume-help-{{ uid }}"
+         data-msg-type="{{ 'forms.resume_wrong_type' | t }}"
+         data-msg-size="{{ 'forms.resume_too_big' | t }}">
+      <input id="resume-{{ uid }}" type="file" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      <span>{{ 'forms.resume_drop' | t }}</span>
+      <span class="dz-name"></span>
+    </div>
+    <p class="help" id="resume-help-{{ uid }}">{{ 'forms.resume_help' | t }}</p>
+  </div>
+{%- endif -%}

@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-page",
+      "settings": {
+        "kicker": "Legal",
+        "title": "Terms of Use",
+        "lead": "This page is awaiting the client's terms copy."
+      }
+    },
+    "body": {
+      "type": "rich-text",
+      "settings": { "updated": "TODO - CLIENT INPUT REQUIRED. berecruited.ca/terms returns a 404 on the live site, so there is no existing copy to carry over. The footer links here on every page. Terms must be supplied before launch." },
+      "blocks": {
+        "s1": {
+          "type": "block",
+          "settings": {
+            "heading": "Terms copy required",
+            "body": "<p>The live site links to a Terms page from the footer of every page, but that URL returns a 404. There is no existing copy to reproduce.</p><p>Nothing has been written here on the client's behalf. Terms of use are a legal document and must come from the business or its counsel. Once supplied, the text drops straight into this section without any template change.</p><p>In the meantime, the <a href=\"/pages/privacy\">Privacy Consent Agreement</a> is live and is what the consent checkbox on every form links to.</p>"
+          }
+        }
+      },
+      "block_order": ["s1"]
+    }
+  },
+  "order": ["hero", "body"]
+}

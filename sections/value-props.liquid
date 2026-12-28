@@ -1,0 +1,54 @@
+<section class="vp section" aria-labelledby="vp-title">
+  <div class="wrap">
+    <h2 class="t-h2 vp__title" id="vp-title" data-reveal="up"><span class="t-mark">{{ section.settings.title }}</span></h2>
+    <div class="vp__list">
+      {%- for b in section.blocks -%}
+        <article class="vp__item" data-reveal="{% cycle 'left', 'right' %}" {{ b.shopify_attributes }}>
+          <span class="vp__icon">{% render 'icon', icon: b.settings.icon, size: 30 %}</span>
+          <div>
+            <h3 class="t-h3">{{ b.settings.title }}</h3>
+            <p class="t-body">{{ b.settings.body }}</p>
+          </div>
+          <span class="vp__index t-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.vp__title { max-width: 18ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.vp__list { display: grid; }
+.vp__item {
+  display: grid; gap: 1rem 1.75rem; align-items: start;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--color-border);
+  transition: background-color var(--dur-hover) var(--ease-hover);
+}
+.vp__item:last-child { border-bottom: 1px solid var(--color-border); }
+.vp__item:hover { background: linear-gradient(90deg, rgba(var(--brick-rgb), 0.045), transparent 60%); }
+.vp__icon { color: var(--color-brand-dim); display: inline-flex; transition: color var(--dur-hover) var(--ease-hover), transform 520ms var(--ease-enter); }
+.vp__item:hover .vp__icon { color: var(--color-brand); transform: scale(1.08) rotate(-5deg); }
+.vp__item h3 { margin-bottom: 0.5rem; }
+.vp__index { font-size: 0.75rem; color: var(--color-ink-faint); padding-top: 0.4rem; }
+@media (max-width: 599px) {
+  .vp__item { grid-template-columns: auto minmax(0, 1fr); }
+  .vp__index { display: none; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Value props",
+  "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Why contractors call back." } ],
+  "blocks": [
+    { "type": "value", "name": "Value", "settings": [
+      { "type": "text", "id": "icon", "label": "Icon key", "default": "shield-check" },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "body", "label": "Body" }
+    ]}
+  ],
+  "presets": [{ "name": "Value props" }]
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-page",
+      "settings": {
+        "kicker": "Insights",
+        "title": "The Be Recruited blog.",
+        "lead": "Trades hiring, certifications and Alberta labour market trends, written for industry peers rather than for search engines."
+      }
+    },
+    "grid": {
+      "type": "blog-grid",
+      "settings": {
+        "title": "Everything we have published.",
+        "lead": "Filter by what you are here for: market reports, contractor hiring, or getting your own ticket sorted."
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": { "title": "Hiring, or looking?", "body": "Either way the first step is the same. Tell us the trade and the ticket level." },
+      "blocks": {
+        "b1": { "type": "cta", "settings": { "label": "I need workers", "url": "/pages/for-contractors#intake", "style": "solid" } },
+        "b2": { "type": "cta", "settings": { "label": "Register · Free", "url": "/pages/for-tradespeople#register", "style": "ghost" } }
+      },
+      "block_order": ["b1", "b2"]
+    }
+  },
+  "order": ["hero", "grid", "cta"]
+}

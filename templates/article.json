@@ -1,0 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "body": { "type": "article-body", "settings": {} },
+    "cta": {
+      "type": "cta-band",
+      "settings": { "title": "Put this to work.", "body": "Contractors start a brief. Tradespeople register. Both take a couple of minutes." },
+      "blocks": {
+        "b1": { "type": "cta", "settings": { "label": "I need workers", "url": "/pages/for-contractors#intake", "style": "solid" } },
+        "b2": { "type": "cta", "settings": { "label": "Register · Free", "url": "/pages/for-tradespeople#register", "style": "ghost" } }
+      },
+      "block_order": ["b1", "b2"]
+    }
+  },
+  "order": ["body", "cta"]
+}

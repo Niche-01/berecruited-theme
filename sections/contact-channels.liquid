@@ -1,0 +1,47 @@
+<section class="cc section"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor }}"{% endif %} aria-labelledby="cc-{{ section.id }}">
+  <div class="wrap">
+    <h2 class="visually-hidden" id="cc-{{ section.id }}">{{ section.settings.title | default: 'Contact' }}</h2>
+    <div class="cc__grid">
+      {%- for b in section.blocks -%}
+        <article class="cc__card panel panel--hover panel--arc" data-reveal="up" {{ b.shopify_attributes }}>
+          <span class="cc__icon">{% render 'icon', icon: b.settings.icon, size: 26 %}</span>
+          <h3 class="t-h4">{{ b.settings.title }}</h3>
+          <p class="t-body">{{ b.settings.body }}</p>
+          {%- if b.settings.cta_label != blank -%}
+            {%- if b.settings.chat -%}
+              <button class="link-sweep cc__cta" type="button" data-chat-open>{{ b.settings.cta_label }}<span class="arrow" aria-hidden="true">&rarr;</span></button>
+            {%- else -%}
+              <a class="link-sweep cc__cta" href="{{ b.settings.cta_url }}">{{ b.settings.cta_label }}<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            {%- endif -%}
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.cc__grid { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+@media (min-width: 700px) { .cc__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .cc__grid { grid-template-columns: repeat(4, 1fr); } }
+.cc__card { padding: clamp(1.5rem, 2.5vw, 2rem); display: grid; gap: 0.7rem; align-content: start; }
+.cc__icon { color: var(--color-brand); display: inline-flex; transition: transform 500ms var(--ease-enter); }
+.cc__card:hover .cc__icon { transform: translateY(-3px); }
+.cc__card p { font-size: 0.9375rem; }
+.cc__cta { margin-top: 0.4rem; color: var(--color-brand); font-size: 0.9375rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Contact channels",
+  "settings": [ { "type": "text", "id": "anchor", "label": "Anchor id" }, { "type": "text", "id": "title", "label": "Accessible title" } ],
+  "blocks": [ { "type": "channel", "name": "Channel", "settings": [
+    { "type": "text", "id": "icon", "label": "Icon key", "default": "envelope-simple" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "text", "id": "cta_label", "label": "Link label" },
+    { "type": "url", "id": "cta_url", "label": "Link" },
+    { "type": "checkbox", "id": "chat", "label": "Opens the chat panel", "default": false } ]} ],
+  "presets": [{ "name": "Contact channels" }]
+}
+{% endschema %}

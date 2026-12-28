@@ -1,0 +1,7 @@
+{%- comment -%}
+  Scroll-reveal wrapper. Usage:
+  {% render 'reveal', as: 'left', delay: 120, class: 'panel' %} ... needs matching endrender,
+  so instead use the attribute directly: data-reveal="up" data-reveal-delay="120".
+  This snippet emits just the attribute string for inline use.
+{%- endcomment -%}
+data-reveal="{{ as | default: 'up' }}"{% if delay %} data-reveal-delay="{{ delay }}"{% endif %}

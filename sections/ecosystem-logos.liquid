@@ -1,0 +1,56 @@
+<section class="eco section section--sunk" aria-labelledby="eco-{{ section.id }}">
+  <div class="wrap">
+    <header class="eco__head" data-reveal="up">
+      {%- if section.settings.kicker != blank %}<p class="t-mono">{{ section.settings.kicker }}</p>{% endif -%}
+      <h2 class="t-h2" id="eco-{{ section.id }}">{{ section.settings.title }}</h2>
+      {%- if section.settings.lead != blank %}<p class="t-lead">{{ section.settings.lead }}</p>{% endif -%}
+    </header>
+    <ul class="eco__grid">
+      {%- for b in section.blocks -%}
+        <li class="eco__item" data-reveal="up" {{ b.shopify_attributes }}>
+          <span class="eco__mark" aria-hidden="true">{{ b.settings.name | slice: 0, 2 | upcase }}</span>
+          <span class="eco__name">{{ b.settings.name }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.disclaimer != blank -%}
+      <p class="eco__note form-note" data-reveal="up">{{ section.settings.disclaimer }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.eco__head { max-width: 50ch; margin-bottom: clamp(2rem, 4vw, 3rem); display: grid; gap: 1rem; }
+.eco__grid { display: grid; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); }
+@media (min-width: 560px) { .eco__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .eco__grid { grid-template-columns: repeat(3, 1fr); } }
+.eco__item {
+  background: var(--color-surface); padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center;
+  transition: background-color var(--dur-hover) var(--ease-hover);
+}
+.eco__item:hover { background: var(--color-surface-raised); }
+.eco__mark {
+  width: 44px; height: 44px; display: grid; place-content: center;
+  border: 1px solid var(--color-border-strong); color: var(--color-brand);
+  font-family: var(--font-display); font-weight: 800; font-size: 0.9375rem; letter-spacing: -0.02em;
+  transition: border-color var(--dur-hover) var(--ease-hover);
+}
+.eco__item:hover .eco__mark { border-color: var(--color-brand); }
+.eco__name { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; font-size: 1rem; }
+.eco__note { margin-top: 1.5rem; max-width: 70ch; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ecosystem",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "lead", "label": "Lead" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer" }
+  ],
+  "blocks": [ { "type": "org", "name": "Organisation", "settings": [ { "type": "text", "id": "name", "label": "Name" } ] } ],
+  "presets": [{ "name": "Ecosystem" }]
+}
+{% endschema %}

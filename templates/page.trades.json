@@ -1,0 +1,251 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-page",
+      "settings": {
+        "kicker": "Trades we cover",
+        "title": "Real trades. Verified tickets.<br>Alberta rates.",
+        "lead": "Rates below reflect typical Alberta market ranges for certified workers. Specifics depend on rotation, project, ticket level, and contract type.",
+        "image_url": "img-hero-electrician",
+        "image_alt": "Electrician terminating cable on an Alberta site",
+        "cta_label": "Need a verified crew?",
+        "cta_url": "/pages/for-contractors#intake",
+        "cta2_label": "Want to be recruited?",
+        "cta2_url": "/pages/for-tradespeople#register"
+      }
+    },
+    "trades": {
+      "type": "trades-detail",
+      "settings": {
+        "title": "The trades we place, verified to Alberta standards.",
+        "lead": "Rates are hourly unless stated. Where a trade commands a premium for a specific ticket, we say so rather than quoting an average."
+      },
+      "blocks": {
+        "electricians": {
+          "type": "trade",
+          "settings": {
+            "anchor": "electricians",
+            "icon": "lightning",
+            "title": "Electricians, Industrial Electricians",
+            "rate": "$38.50-62/hr",
+            "body": "Among Alberta's most acute shortages heading into 2026. Plant electrical maintenance, instrumentation crossover and Edmonton construction all competing for the same people.",
+            "certs": "1st to 4th year apprentice | Red Seal journeyperson | Journeyman Certificate of Competency",
+            "roles": "Residential wiring and renovation | Edmonton commercial and industrial construction | Plant electrical maintenance and commissioning | Substation and transmission"
+          }
+        },
+        "operators": {
+          "type": "trade",
+          "settings": {
+            "anchor": "operators",
+            "icon": "truck",
+            "title": "Heavy Equipment Operators",
+            "rate": "$35-52/hr",
+            "body": "Edmonton infrastructure, civil construction and site prep. Tickets are verified per machine, and we confirm the operator on the site's actual make and model rather than the category.",
+            "certs": "Operating Engineer class levels | Equipment-specific endorsements | OSSA and site safety",
+            "roles": "Civil construction and site prep | Road and infrastructure projects | Earthmoving, grading, crane and lifting"
+          }
+        },
+        "carpenters": {
+          "type": "trade",
+          "settings": {
+            "anchor": "carpenters",
+            "icon": "hammer",
+            "title": "Carpenters",
+            "rate": "$32-44/hr",
+            "body": "Sustained residential demand from population growth, with an apprentice pipeline through NAIT and SAIT. Framing through finish.",
+            "certs": "1st to 4th year apprentice | Red Seal",
+            "roles": "Residential framing | Renovation and finish carpentry | Commercial interior and formwork"
+          }
+        },
+        "plumbers": {
+          "type": "trade",
+          "settings": {
+            "anchor": "plumbers",
+            "icon": "drop",
+            "title": "Plumbers",
+            "rate": "$34-48/hr",
+            "body": "Edmonton residential buildout and commercial construction. Plumbers and gasfitters, with short-notice availability when capacity allows.",
+            "certs": "1st to 4th year apprentice | Red Seal | Gas fitter endorsement where applicable",
+            "roles": "Residential and commercial plumbing | Industrial mechanical and process piping | New construction and renovation"
+          }
+        },
+        "hvac": {
+          "type": "trade",
+          "settings": {
+            "anchor": "hvac",
+            "icon": "wind",
+            "title": "HVAC Technicians",
+            "rate": "$34-46/hr",
+            "body": "Edmonton commercial and Alberta industrial food processing. We match ticket level to the install spec rather than to the job title.",
+            "certs": "1st to 4th year apprentice, Sheet Metal Worker or Refrigeration and AC Mechanic | Red Seal | Refrigeration ticket, gas ticket, sheet metal layout",
+            "roles": "Commercial HVAC install and maintenance | Industrial refrigeration | Residential mechanical"
+          }
+        },
+        "labour": {
+          "type": "trade",
+          "settings": {
+            "anchor": "labour",
+            "icon": "hard-hat",
+            "title": "Construction Labour",
+            "rate": "Rate varies by site",
+            "body": "Non-ticketed construction labour: cleanup, material handling, site prep and general support. Screened for safety certs and site readiness, and kept as a separate placement category rather than mixed in with ticketed trades.",
+            "certs": "WHMIS | Fall Protection | Site safety orientation",
+            "roles": "Site cleanup and material handling | Site prep and general support | Residential and commercial construction sites"
+          }
+        },
+        "nurses": {
+          "type": "trade",
+          "settings": {
+            "anchor": "nurses",
+            "icon": "first-aid-kit",
+            "title": "RNs and Nurses",
+            "rate": "Rate varies by role",
+            "body": "Registered nurses and nursing professionals. Registration and credentials are verified before anyone is put forward, the same standard we hold for every trade.",
+            "certs": "Registered Nurse (RN) | Licensed Practical Nurse (LPN) | Current registration verified",
+            "roles": "Ask us about current nursing openings"
+          }
+        }
+      },
+      "block_order": [
+        "electricians",
+        "operators",
+        "carpenters",
+        "plumbers",
+        "hvac",
+        "labour",
+        "nurses"
+      ]
+    },
+    "parallax": {
+      "type": "parallax-band",
+      "settings": {
+        "heading": "Alberta's job sites run on verified tickets.",
+        "image_url": "img-bg-edmonton-skyline-dusk",
+        "image_alt": "Edmonton skyline at dusk",
+        "depth": 0.3,
+        "kicker": "Verified against"
+      },
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Alberta Board of Skilled Trades registration"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Red Seal interprovincial certification"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "CWB structural and pressure"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "label": "H2S Alive, WHMIS, Fall Protection"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    },
+    "other": {
+      "type": "feature-split",
+      "settings": {
+        "title": "Not on the list?",
+        "sunk": true
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "kicker": "Not a tradesperson?",
+            "title": "Email your information and resume.",
+            "body": "<p>We'll add you to our sister company's database. We also place admin, sales, and medical professionals.</p>",
+            "cta_label": "Email your resume",
+            "cta_url": "mailto:hello@berecruited.ca"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "kicker": "Trained in another province or country?",
+            "title": "Out-of-province and internationally trained.",
+            "body": "<p>Red Seal transfers between provinces, and ABST recognition for internationally trained tradespeople. Verification is through the Alberta Board of Skilled Trades.</p>",
+            "cta_label": "tradesecrets.alberta.ca",
+            "cta_url": "https://tradesecrets.alberta.ca"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "kicker": "Paperwork",
+            "title": "Don't let the paperwork stop you from calling.",
+            "body": "<p>If your tickets have lapsed, or you are part way through recognition, call anyway. Knowing where you actually stand is the first thing we do, and we would rather do it with you than guess from a resume.</p>",
+            "cta_label": "Email your resume",
+            "cta_url": "mailto:hello@berecruited.ca"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "title": "Send your ticket.",
+        "body": "Contractors: tell us the trade and the level. Tradespeople: tell us what you hold and when you are free."
+      },
+      "blocks": {
+        "b1": {
+          "type": "cta",
+          "settings": {
+            "label": "Register · Free",
+            "url": "/pages/for-tradespeople#register",
+            "style": "solid"
+          }
+        },
+        "b2": {
+          "type": "cta",
+          "settings": {
+            "label": "I need workers",
+            "url": "/pages/for-contractors#intake",
+            "style": "ghost"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "trades",
+    "parallax",
+    "other",
+    "cta"
+  ]
+}

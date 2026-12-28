@@ -1,0 +1,83 @@
+{%- comment -%}
+  Stat figures come from theme settings and are intentionally blank until the
+  client supplies verifiable numbers. A blank stat renders as "pending", never
+  as a zero. The live site leaks zeros to visitors; this will not.
+{%- endcomment -%}
+<section class="st section" aria-labelledby="st-title">
+  <div class="wrap">
+    <h2 class="t-h2 st__title" id="st-title" data-reveal="up"><span class="t-mark">{{ section.settings.title }}</span></h2>
+
+    <dl class="st__grid">
+      {%- for b in section.blocks -%}
+        {%- liquid
+          assign raw = b.settings.value
+          assign digits = raw | replace: ',', '' | replace: '$', '' | replace: '%', '' | replace: '+', '' | replace: 'B', '' | replace: 'M', '' | replace: 'K', '' | strip
+        -%}
+        <div class="st__cell" data-reveal="up" {{ b.shopify_attributes }}>
+          {%- if raw == blank -%}
+            <dt class="st__value st__value--pending">
+              <span aria-hidden="true">&mdash;&mdash;</span>
+              <span class="visually-hidden">{{ 'stats.pending' | t }}</span>
+            </dt>
+            <dd class="st__label">{{ b.settings.label }}</dd>
+            <dd class="st__pending t-mono">{{ 'stats.pending' | t }}</dd>
+            <!-- TODO client input: {{ b.settings.label }} -->
+          {%- else -%}
+            <dt class="st__value counter">
+              {%- if digits contains '/' or digits == blank -%}
+                {{ raw }}
+              {%- else -%}
+                <span data-count-to="{{ digits }}"
+                      data-count-prefix="{{ b.settings.prefix }}"
+                      data-count-suffix="{{ b.settings.suffix }}"
+                      data-count-duration="1600">{{ b.settings.prefix }}0{{ b.settings.suffix }}</span>
+              {%- endif -%}
+            </dt>
+            <dd class="st__label">{{ b.settings.label }}</dd>
+            <dd class="st__bar" aria-hidden="true"><span></span></dd>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </dl>
+  </div>
+</section>
+
+{% stylesheet %}
+.st__title { max-width: 20ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.st__grid { display: grid; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); }
+@media (min-width: 640px) { .st__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .st__grid { grid-template-columns: repeat(4, 1fr); } }
+.st__cell { background: var(--color-surface); padding: clamp(1.75rem, 3vw, 2.5rem); display: grid; gap: 0.6rem; align-content: start; }
+.st__value {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.045em;
+  font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem); line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--color-brand);
+}
+.st__value--pending { color: var(--color-ink-faint); letter-spacing: -0.1em; }
+.st__label { font-size: 0.9375rem; color: var(--color-ink-muted); max-width: 26ch; }
+.st__pending { color: var(--color-ink-faint); font-size: 0.625rem; }
+.st__bar { height: 2px; background: var(--color-border); overflow: hidden; margin-top: 0.5rem; }
+.st__bar span {
+  display: block; height: 100%; background: linear-gradient(90deg, var(--color-brand), var(--color-heat));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1400ms var(--ease-enter) 220ms;
+}
+.st__cell.is-visible .st__bar span { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .st__bar span { transform: scaleX(1) !important; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Stats counter",
+  "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "The numbers Cheryl tracks." } ],
+  "blocks": [
+    { "type": "stat", "name": "Stat", "settings": [
+      { "type": "text", "id": "value", "label": "Value (blank renders as pending)" },
+      { "type": "text", "id": "prefix", "label": "Prefix" },
+      { "type": "text", "id": "suffix", "label": "Suffix" },
+      { "type": "text", "id": "label", "label": "Label" }
+    ]}
+  ],
+  "presets": [{ "name": "Stats counter" }]
+}
+{% endschema %}

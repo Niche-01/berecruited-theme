@@ -1,0 +1,14 @@
+{%- liquid
+  assign d = page_description | default: settings.meta_description
+-%}
+<title>{% if template.name == 'index' %}{{ 'meta.home_title' | t }}{% else %}{{ page_title | default: shop.name }} · {{ settings.meta_title_suffix | default: shop.name }}{% endif %}</title>
+<meta name="description" content="{{ d | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if settings.favicon %}<link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">{% endif %}
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page_title | default: shop.name | escape }}">
+<meta property="og:description" content="{{ d | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{%- if settings.og_image %}<meta property="og:image" content="{{ settings.og_image | image_url: width: 1200 }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">

@@ -1,0 +1,52 @@
+<section class="ckl section"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor }}"{% endif %} aria-labelledby="ckl-{{ section.id }}">
+  <div class="wrap">
+    <header class="ckl__head" data-reveal="up">
+      {%- if section.settings.kicker != blank %}<p class="t-mono">{{ section.settings.kicker }}</p>{% endif -%}
+      <h2 class="t-h2" id="ckl-{{ section.id }}">{{ section.settings.title }}</h2>
+      {%- if section.settings.lead != blank %}<p class="t-lead">{{ section.settings.lead }}</p>{% endif -%}
+    </header>
+    <ul class="ckl__list">
+      {%- for b in section.blocks -%}
+        <li class="ckl__item" data-reveal="up" {{ b.shopify_attributes }}>
+          <span class="ckl__tick">{% render 'icon', icon: 'seal-check', size: 20 %}</span>
+          <div>
+            <h3 class="t-h4">{{ b.settings.title }}</h3>
+            {%- if b.settings.body != blank %}<p class="t-body">{{ b.settings.body }}</p>{% endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+.ckl__head { max-width: 52ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1rem; }
+.ckl__list { display: grid; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); }
+@media (min-width: 720px) { .ckl__list { grid-template-columns: 1fr 1fr; } }
+.ckl__item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem); background: var(--color-surface);
+  transition: background-color var(--dur-hover) var(--ease-hover);
+}
+.ckl__item:hover { background: var(--color-surface-raised); }
+.ckl__tick { color: var(--color-brand); display: inline-flex; padding-top: 0.15rem; transition: transform 460ms var(--ease-enter); }
+.ckl__item:hover .ckl__tick { transform: scale(1.12); }
+.ckl__item h3 { margin-bottom: 0.3rem; }
+.ckl__item p { font-size: 0.9375rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Verification checklist",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "lead", "label": "Lead" }
+  ],
+  "blocks": [ { "type": "item", "name": "Item", "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "body", "label": "Body" } ]} ],
+  "presets": [{ "name": "Verification checklist" }]
+}
+{% endschema %}

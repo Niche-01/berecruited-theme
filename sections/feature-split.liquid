@@ -1,0 +1,116 @@
+{%- comment -%}
+  Alternating media and copy rows. Alternation is capped at two consecutive
+  rows: every third row runs full width instead, so the page does not become
+  an endless zigzag.
+{%- endcomment -%}
+<section class="fs section{% if section.settings.sunk %} section--sunk{% endif %}" aria-labelledby="fs-{{ section.id }}">
+  <div class="wrap">
+    {%- if section.settings.title != blank -%}
+      <header class="fs__head" data-reveal="up">
+        {%- if section.settings.kicker != blank %}<p class="t-mono">{{ section.settings.kicker }}</p>{% endif -%}
+        <h2 class="t-h2" id="fs-{{ section.id }}">{{ section.settings.title }}</h2>
+      </header>
+    {%- else -%}
+      <h2 class="visually-hidden" id="fs-{{ section.id }}">{{ section.settings.kicker | default: 'Details' }}</h2>
+    {%- endif -%}
+
+    <div class="fs__rows">
+      {%- for b in section.blocks -%}
+        {%- liquid
+          assign pos = forloop.index0 | modulo: 3
+          assign cls = 'fs__row'
+          if pos == 1
+            assign cls = 'fs__row fs__row--flip'
+          endif
+          if pos == 2
+            assign cls = 'fs__row fs__row--full'
+          endif
+          assign img = b.settings.image
+          if img == blank
+            assign img = b.settings.image_url
+          endif
+          if b.settings.media_right and pos != 2
+            assign pos = 1
+            assign cls = 'fs__row fs__row--flip'
+          endif
+          # A row with no artwork runs full width rather than showing an empty media well.
+          if img == blank
+            assign pos = 2
+            assign cls = 'fs__row fs__row--full'
+          endif
+        -%}
+        <article class="{{ cls }}" {% if b.settings.anchor != blank %}id="{{ b.settings.anchor }}"{% endif %} {{ b.shopify_attributes }}>
+          {%- if pos != 2 -%}
+            <div class="fs__media zoom-frame zoom-frame--hover" data-reveal="scale">
+              {% render 'responsive-image', image: img, alt: b.settings.image_alt, sizes: '(min-width: 900px) 50vw, 100vw', width: 1200, height: 900, ratio: '4 / 3' %}
+              <span class="plate-sweep fs__sweep" aria-hidden="true"></span>
+            </div>
+          {%- endif -%}
+          <div class="fs__copy" data-reveal="{% if pos == 1 %}left{% else %}right{% endif %}">
+            {%- if b.settings.kicker != blank %}<p class="t-mono">{{ b.settings.kicker }}</p>{% endif -%}
+            <h3 class="t-h3">{{ b.settings.title }}</h3>
+            <div class="t-body fs__body">{{ b.settings.body }}</div>
+            {%- if b.settings.bullets != blank -%}
+              <ul class="fs__bullets ticks">
+                {%- assign bl = b.settings.bullets | split: '|' -%}
+                {%- for item in bl -%}
+                  <li style="--i: {{ forloop.index0 }}"><span class="tick">{% render 'icon', icon: 'check', size: 12 %}</span><span>{{ item | strip }}</span></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if b.settings.cta_label != blank -%}
+              <a class="link-sweep fs__cta" href="{{ b.settings.cta_url }}">{{ b.settings.cta_label }}<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.fs__head { max-width: 46ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1rem; }
+.fs__rows { display: grid; gap: clamp(3rem, 7vw, 6.5rem); }
+.fs__row { display: grid; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+@media (min-width: 900px) {
+  .fs__row { grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); }
+  .fs__row--flip .fs__media { order: 2; }
+  .fs__row--full { grid-template-columns: 1fr; max-width: 62ch; }
+  .fs__row--full .fs__copy { border-left: 2px solid var(--color-brand); padding-left: clamp(1.5rem, 3vw, 2.5rem); }
+}
+.fs__media { position: relative; border-radius: var(--radius-card); }
+.fs__media img, .fs__media .img-placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+/* the arc sweep only crosses the frame on hover, so a page of rows does not
+   flash continuously the way a single hero plate can afford to */
+.fs__sweep { animation: none; opacity: 0; transition: opacity 200ms linear; }
+.fs__media:hover .fs__sweep { opacity: 1; animation: plate-sweep 1.6s var(--ease-hover) 1; }
+@media (prefers-reduced-motion: reduce) { .fs__sweep { display: none; } }
+.fs__copy { display: grid; gap: 0.85rem; align-content: start; }
+.fs__body { max-width: 56ch; }
+.fs__bullets { margin-top: 0.5rem; }
+.fs__cta { margin-top: 0.5rem; color: var(--color-brand); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Feature rows",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "checkbox", "id": "sunk", "label": "Sunken background", "default": false }
+  ],
+  "blocks": [ { "type": "row", "name": "Row", "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "checkbox", "id": "media_right", "label": "Image on the right", "default": false },
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "textarea", "id": "bullets", "label": "Bullets (separated by |)" },
+    { "type": "text", "id": "cta_label", "label": "Link label" },
+    { "type": "url", "id": "cta_url", "label": "Link" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_url", "label": "Theme asset name or URL (used when no image is picked)" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" } ]} ],
+  "presets": [{ "name": "Feature rows" }]
+}
+{% endschema %}

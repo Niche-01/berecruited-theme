@@ -1,0 +1,359 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-page",
+      "settings": {
+        "kicker": "For employers",
+        "title": "Verified tradespeople,<br>ready for your site.",
+        "lead": "",
+        "image_url": "img-hero-supervisor-mod-yard",
+        "image_alt": "Site supervisor at an Edmonton module yard",
+        "cta_label": "Chat with us now",
+        "cta_url": "#intake",
+        "cta2_label": "See what we verify",
+        "cta2_url": "#verify"
+      }
+    },
+    "verify": {
+      "type": "checklist",
+      "settings": {
+        "kicker": "",
+        "title": "What we verify before we send anyone your way.",
+        "lead": "Every item below is checked by a person, against the issuing body, before a candidate reaches your gate.",
+        "anchor": "verify"
+      },
+      "blocks": {
+        "v1": {
+          "type": "item",
+          "settings": {
+            "title": "Apprenticeship level",
+            "body": "ABST registration confirmed, with the current period and sponsoring employer."
+          }
+        },
+        "v2": {
+          "type": "item",
+          "settings": {
+            "title": "Red Seal ticket",
+            "body": "Interprovincial certification verified, not taken on trust from a resume."
+          }
+        },
+        "v3": {
+          "type": "item",
+          "settings": {
+            "title": "Safety tickets",
+            "body": "H2S Alive, WHMIS, Fall Protection, CSO and Confined Space Entry, with expiry dates."
+          }
+        },
+        "v4": {
+          "type": "item",
+          "settings": {
+            "title": "Rotation availability",
+            "body": "What rotation they will actually work, and from when. Confirmed before we put them forward."
+          }
+        },
+        "v5": {
+          "type": "item",
+          "settings": {
+            "title": "Site supervisor references",
+            "body": "A supervisor who has watched them work, not a character reference."
+          }
+        },
+        "v6": {
+          "type": "item",
+          "settings": {
+            "title": "Honest gap conversation",
+            "body": "Where their experience stops. You hear it from us before you hear it on site."
+          }
+        },
+        "v7": {
+          "type": "item",
+          "settings": {
+            "title": "Current valid driver's licence",
+            "body": "Driver's licence checked, with an abstract where the role needs one."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7"
+      ]
+    },
+    "placement": {
+      "type": "feature-split",
+      "settings": {
+        "title": "Where we place."
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "anchor": "edmonton",
+            "kicker": "Edmonton and region",
+            "title": "Edmonton construction placement",
+            "body": "<p>We place journeypersons and apprentices across residential, renovation, commercial, and some industrial sites.</p>",
+            "bullets": "Electricians: residential, journeypersons and apprentices | Plumbers: residential, commercial and apprentices. Certified, verified, short notice available | Carpenters: framing through finish, residential and commercial | Apprentices for your truck: no outstanding tickets, no distracted driving, so your insurance is reasonable | Trade sites and on-site labour: screened for safety certs and site readiness",
+            "image_url": "img-section-edmonton-region",
+            "image_alt": "Commercial construction work in the Edmonton region"
+          }
+        }
+      },
+      "block_order": [
+        "r1"
+      ]
+    },
+    "parallax": {
+      "type": "parallax-band",
+      "settings": {
+        "heading": "A standing pool of pre-screened workers, ready when your project is.",
+        "image_url": "img-bg-mod-yard-aerial",
+        "image_alt": "Aerial view of an Alberta module yard",
+        "depth": 0.3,
+        "cta_label": "Start a brief",
+        "cta_url": "#intake",
+        "kicker": "Checked before anyone is sent"
+      },
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Apprenticeship level confirmed with ABST"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Red Seal verified, not taken on trust"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "Safety tickets logged with expiry dates"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "label": "A site supervisor who has watched them work"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    },
+    "models": {
+      "type": "engagement-models",
+      "settings": {
+        "kicker": "One reply. No portal.",
+        "title": "Two ways to work with us.",
+        "lead": "We talk you through which fits on the first call, no pressure."
+      },
+      "blocks": {
+        "m1": {
+          "type": "model",
+          "settings": {
+            "label": "Contingency",
+            "title": "Pay on Hire",
+            "body": "You pay a placement fee only when you hire. Best for one-off or regular hiring needs. Simple and no risk. You're committed only when you've made an offer.",
+            "terms": "No fee until you hire | Full verification on every candidate | 30 and 90 day follow-up included"
+          }
+        },
+        "m2": {
+          "type": "model",
+          "settings": {
+            "label": "Retained",
+            "title": "Monthly · Priority Access",
+            "body": "A monthly arrangement giving you priority access to our recruiters, faster turnaround on urgent callouts and a dedicated account. Best for contractors with ongoing or seasonal staffing needs. Most contractors eventually move here.",
+            "terms": "Priority access to our recruiters | Faster turnaround on urgent callouts | A dedicated account | 30 and 90 day follow-up included"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ]
+    },
+    "intake": {
+      "type": "intake-form",
+      "settings": {
+        "anchor": "intake",
+        "kicker": "One reply. No portal.",
+        "title": "Tell us what you need",
+        "body": "No automatic emails, no talent-matching engine. We reach out personally.",
+        "note": "We never share your details with anyone outside Be Recruited and Bridge Employment Services.",
+        "submit_label": "Send",
+        "show_resume": false
+      },
+      "blocks": {
+        "f1": {
+          "type": "field",
+          "settings": {
+            "key": "name",
+            "label": "Your name",
+            "type": "text",
+            "required": true,
+            "autocomplete": "name"
+          }
+        },
+        "f2": {
+          "type": "field",
+          "settings": {
+            "key": "phone",
+            "label": "Phone number",
+            "type": "tel",
+            "required": true,
+            "autocomplete": "tel",
+            "inputmode": "tel"
+          }
+        },
+        "f3": {
+          "type": "field",
+          "settings": {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "autocomplete": "email"
+          }
+        },
+        "f4": {
+          "type": "field",
+          "settings": {
+            "key": "company",
+            "label": "Company",
+            "type": "text",
+            "autocomplete": "organization"
+          }
+        },
+        "f5": {
+          "type": "field",
+          "settings": {
+            "key": "trade_required",
+            "label": "Trade required",
+            "type": "text"
+          }
+        },
+        "f6": {
+          "type": "field",
+          "settings": {
+            "key": "cert_level",
+            "label": "Certification level",
+            "options": "1st year apprentice,2nd year apprentice,3rd year apprentice,4th year apprentice,Red Seal journeyperson,Non-ticketed labour,Mixed crew"
+          }
+        },
+        "f7": {
+          "type": "field",
+          "settings": {
+            "key": "worker_count",
+            "label": "Number of workers",
+            "type": "number",
+            "inputmode": "numeric"
+          }
+        },
+        "f8": {
+          "type": "field",
+          "settings": {
+            "key": "start_date",
+            "label": "Required start date",
+            "type": "date"
+          }
+        },
+        "f9": {
+          "type": "field",
+          "settings": {
+            "key": "rotation",
+            "label": "Rotation schedule",
+            "type": "text",
+            "help": "For example Monday to Friday local."
+          }
+        },
+        "f10": {
+          "type": "field",
+          "settings": {
+            "key": "location",
+            "label": "Location",
+            "type": "text"
+          }
+        },
+        "f13": {
+          "type": "field",
+          "settings": {
+            "key": "anything_else",
+            "label": "Anything else",
+            "rows": "4",
+            "wide": true
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f13"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "title": "Need a verified crew?",
+        "body": "Send the trade and the ticket level. We will tell you honestly what is available at that rate."
+      },
+      "blocks": {
+        "b1": {
+          "type": "cta",
+          "settings": {
+            "label": "Chat with us",
+            "url": "#intake",
+            "style": "solid"
+          }
+        },
+        "b2": {
+          "type": "cta",
+          "settings": {
+            "label": "See open jobs",
+            "url": "/pages/jobs",
+            "style": "ghost"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "verify",
+    "placement",
+    "parallax",
+    "models",
+    "intake",
+    "cta"
+  ]
+}

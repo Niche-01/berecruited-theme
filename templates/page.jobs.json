@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-page",
+      "settings": {
+        "kicker": "Jobs",
+        "title": "Current available open jobs.",
+        "lead": "Live openings. We are filling right now across Alberta. See one that fits, apply direct, and your resume comes straight to us."
+      }
+    },
+    "list": {
+      "type": "jobs-list",
+      "settings": {
+        "title": "Current openings",
+        "lead": "Search by trade or keyword, or filter by category and location."
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "blocks": {
+        "b1": {
+          "type": "cta",
+          "settings": {
+            "label": "Register · Free",
+            "url": "/pages/for-tradespeople#register",
+            "style": "solid"
+          }
+        },
+        "b2": {
+          "type": "cta",
+          "settings": {
+            "label": "I need workers",
+            "url": "/pages/for-contractors#intake",
+            "style": "ghost"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "title": "Nothing fits today?",
+        "body": "Register anyway. We will tell you what is coming up before it reaches this board."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "list",
+    "cta"
+  ]
+}

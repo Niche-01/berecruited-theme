@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "detail": { "type": "job-detail", "settings": {} },
+    "apply": {
+      "type": "intake-form",
+      "settings": {
+        "anchor": "apply",
+        "kicker": "Straight to the recruiter",
+        "title": "Apply for this job",
+        "body": "Your details and resume go directly to the recruiters working this posting. No applicant tracking black hole.",
+        "note": "We never share your details with anyone outside Be Recruited and Bridge Employment Services, and the employers you apply to.",
+        "submit_label": "Apply now",
+        "show_resume": true
+      },
+      "blocks": {
+        "f1": { "type": "field", "settings": { "key": "name", "label": "Full name", "type": "text", "required": true, "autocomplete": "name" } },
+        "f2": { "type": "field", "settings": { "key": "phone", "label": "Phone", "type": "tel", "required": true, "autocomplete": "tel", "inputmode": "tel" } },
+        "f3": { "type": "field", "settings": { "key": "email", "label": "Email", "type": "email", "required": true, "autocomplete": "email" } },
+        "f4": { "type": "field", "settings": { "key": "ticket_level", "label": "Ticket / level", "type": "text" } },
+        "f5": { "type": "field", "settings": { "key": "based", "label": "Where you are based", "type": "text" } },
+        "f6": { "type": "field", "settings": { "key": "anything_else", "label": "Anything we should know", "rows": "4", "wide": true } }
+      },
+      "block_order": ["f1","f2","f3","f4","f5","f6"]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": { "title": "Or chat with us.", "body": "If you are not sure whether your ticket fits this posting, ask. It takes a minute." },
+      "blocks": {
+        "b1": { "type": "cta", "settings": { "label": "All open jobs", "url": "/pages/jobs", "style": "solid" } },
+        "b2": { "type": "cta", "settings": { "label": "Register · Free", "url": "/pages/for-tradespeople#register", "style": "ghost" } }
+      },
+      "block_order": ["b1", "b2"]
+    }
+  },
+  "order": ["detail", "apply", "cta"]
+}

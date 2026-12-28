@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="no-js"
+  data-resume-max-mb="{{ settings.resume_max_mb | default: '5' }}"
+  data-msg-required="{{ 'forms.error_required' | t }}"
+  data-msg-email="{{ 'forms.error_email' | t }}"
+  data-msg-consent="{{ 'forms.error_consent' | t }}"
+  data-msg-sending="{{ 'forms.sending' | t }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.color_surface | default: '#F7F8F5' }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    {% render 'meta-tags' %}
+
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'archivo-var.woff2' | asset_url }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'plex-400.woff2' | asset_url }}" crossorigin>
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'animations.css' | asset_url | stylesheet_tag }}
+
+    {% style %}
+      :root {
+        --color-surface: {{ settings.color_surface | default: '#F7F8F5' }};
+        --color-surface-raised: {{ settings.color_surface_raised | default: '#FFFFFF' }};
+        --color-surface-sunk: {{ settings.color_surface_sunk | default: '#EBEEE7' }};
+        --color-border: {{ settings.color_border | default: '#D4D9CC' }};
+        --color-ink: {{ settings.color_ink | default: '#121A14' }};
+        --color-ink-muted: {{ settings.color_ink_muted | default: '#4B5750' }};
+        --color-brand: {{ settings.color_brand | default: '#881A1A' }};
+        --color-brand-dim: {{ settings.color_brand_dim | default: '#6B1414' }};
+        --color-urgent: {{ settings.color_urgent | default: '#A82424' }};
+        --color-success: {{ settings.color_success | default: '#216B31' }};
+      }
+    {% endstyle %}
+
+    <script>document.documentElement.classList.replace('no-js','js');</script>
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name }}">
+    <a class="skip-link" href="#main">{{ 'a11y.skip' | t }}</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    {% section 'header' %}
+
+    <main id="main" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+    {% render 'chat-launcher' %}
+
+    <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'scrolltrigger.min.js' | asset_url }}" defer></script>
+    {% if settings.smooth_scroll %}<script src="{{ 'lenis.min.js' | asset_url }}" defer></script>{% endif %}
+    <script src="{{ 'motion.js' | asset_url }}" defer></script>
+    <script src="{{ 'forms.js' | asset_url }}" defer></script>
+    {%- if settings.crm_endpoint != blank -%}
+      <script src="{{ 'crm-intake.js' | asset_url }}" defer
+              data-crm-endpoint="{{ settings.crm_endpoint }}"
+              data-crm-site="{{ settings.crm_site_slug | default: 'berecruited' }}"
+              data-crm-max-mb="{{ settings.resume_max_mb | default: 8 }}"></script>
+    {%- endif -%}
+  </body>
+</html>

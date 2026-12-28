@@ -1,0 +1,15 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": { "type": "hero-page", "settings": { "kicker": "404", "title": "That page is not on site.", "lead": "The link may be out of date. Try the open jobs board, or get in touch and we will point you at the right place.", "cta_label": "See open jobs", "cta_url": "/pages/jobs" } }
+  },
+  "order": ["hero"]
+}

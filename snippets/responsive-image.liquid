@@ -1,0 +1,51 @@
+{%- comment -%}
+  Three sources, in order of preference:
+
+  1. A Shopify image object (theme setting or Files upload). Gets the full
+     image_url pipeline: srcset, AVIF/WebP, CDN resizing.
+  2. A theme asset base name, e.g. "img-hero-electrician". Renders a <picture>
+     with the WebP sibling. Theme assets are not resized by Shopify, so these
+     ship pre-optimised at 1600px. Re-upload via Content > Files to move an
+     image onto path 1.
+  3. An absolute URL.
+
+  Params: image, alt, class, sizes, width, height, loading, fetchpriority, ratio
+{%- endcomment -%}
+{%- liquid
+  assign w = width | default: 1600
+  assign h = height | default: 1067
+  assign ld = loading | default: 'lazy'
+-%}
+{%- if image == blank -%}
+  <div class="img-placeholder{% if class %} {{ class }}{% endif %}" role="img" aria-label="{{ alt | escape }}"
+    style="aspect-ratio:{{ ratio | default: '3 / 2' }};background:
+      repeating-linear-gradient(135deg, var(--paper-150) 0 12px, var(--paper-200) 12px 24px);"></div>
+  <!-- TODO image: {{ alt }} ({{ w }}x{{ h }}) -->
+
+{%- elsif image.src or image.width -%}
+  <img
+    src="{{ image | image_url: width: w }}"
+    srcset="{{ image | image_url: width: 480 }} 480w, {{ image | image_url: width: 800 }} 800w, {{ image | image_url: width: 1200 }} 1200w, {{ image | image_url: width: 1600 }} 1600w, {{ image | image_url: width: 2000 }} 2000w"
+    sizes="{{ sizes | default: '100vw' }}"
+    width="{{ image.width | default: w }}" height="{{ image.height | default: h }}"
+    alt="{{ alt | escape }}" loading="{{ ld }}" decoding="async"
+    {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+    {% if class %}class="{{ class }}"{% endif %}>
+
+{%- elsif image contains '/' or image contains ':' -%}
+  <img src="{{ image }}" width="{{ w }}" height="{{ h }}" alt="{{ alt | escape }}"
+    loading="{{ ld }}" decoding="async"
+    {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+    {% if class %}class="{{ class }}"{% endif %}>
+
+{%- else -%}
+  {%- assign jpg = image | append: '.jpg' -%}
+  {%- assign webp = image | append: '.webp' -%}
+  <picture>
+    <source srcset="{{ webp | asset_url }}" type="image/webp">
+    <img src="{{ jpg | asset_url }}" width="{{ w }}" height="{{ h }}" alt="{{ alt | escape }}"
+      loading="{{ ld }}" decoding="async"
+      {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+      {% if class %}class="{{ class }}"{% endif %}>
+  </picture>
+{%- endif -%}

@@ -1,0 +1,22 @@
+{%- liquid
+  assign j = job
+  assign handle = j.handle | default: j.title | handleize
+  assign search = j.title | append: ' ' | append: j.category | append: ' ' | append: j.location | append: ' ' | append: j.ticket_level | downcase
+-%}
+<li class="jc arc-border" data-category="{{ j.category | escape }}" data-location="{{ j.location | escape }}" data-search="{{ search | escape }}" {{ attrs }}>
+  <a class="jc__link" href="/jobs/{{ handle }}">
+    <div class="jc__tags">
+      {%- if j.category != blank -%}<span class="tag">{{ j.category }}</span>{%- endif -%}
+      {%- if j.is_urgent -%}<span class="tag tag--urgent"><span class="dot" aria-hidden="true"></span>{{ 'jobs.urgent' | t }}</span>{%- endif -%}
+    </div>
+    <h3 class="t-h4 jc__title">{{ j.title }}</h3>
+    <dl class="jc__meta">
+      {%- if j.location != blank -%}<div style="--i: 0"><dt>{{ 'jobs.location' | t }}</dt><dd>{{ j.location }}</dd></div>{%- endif -%}
+      {%- if j.employment_type != blank -%}<div style="--i: 1"><dt>{{ 'jobs.employment_type' | t }}</dt><dd>{{ j.employment_type }}</dd></div>{%- endif -%}
+      {%- if j.pay != blank -%}<div style="--i: 2"><dt>{{ 'jobs.pay' | t }}</dt><dd>{{ j.pay }}</dd></div>{%- endif -%}
+      {%- if j.openings != blank -%}<div style="--i: 3"><dt>{{ 'jobs.openings' | t }}</dt><dd>{{ j.openings }}</dd></div>{%- endif -%}
+    </dl>
+    <span class="link-sweep jc__go">{{ 'jobs.view' | t }}<span class="arrow" aria-hidden="true">&rarr;</span></span>
+    <span class="jc__sweep" aria-hidden="true"></span>
+  </a>
+</li>

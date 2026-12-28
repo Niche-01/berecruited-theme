@@ -1,0 +1,349 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-page",
+      "settings": {
+        "kicker": "About",
+        "title": "Alberta has a trades shortage.<br>Most recruiters don't know a Red Seal from a resume.",
+        "lead": "berecruited.ca was built for that gap.",
+        "image_url": "img-hero-electrician",
+        "image_alt": "Electrician at work on an Alberta site",
+        "cta_label": "Ready to talk?",
+        "cta_url": "/pages/contact"
+      }
+    },
+    "stats": {
+      "type": "stats-counter",
+      "settings": {
+        "title": "The numbers Cheryl tracks."
+      },
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "",
+            "label": "BuildForce Canada projected Alberta worker shortfall through 2030"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "",
+            "label": "Value of Alberta resource projects in progress"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "20",
+            "suffix": "+",
+            "label": "Years recruiting in Alberta"
+          }
+        },
+        "s4": {
+          "type": "stat",
+          "settings": {
+            "value": "",
+            "suffix": "%",
+            "label": "Credentials verified before candidates are sent"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "founder": {
+      "type": "founder-bio",
+      "settings": {
+        "kicker": "Cheryl. Edmonton.",
+        "title": "Cheryl Foley",
+        "body": "<p>An Edmonton entrepreneur with two decades in business, Cheryl founded Bridge Employment Services after watching the same two problems repeat: contractors losing work days to expired tickets, and tradespeople left unsupported by recruiters who did not understand their credentials.</p><p>The approach is specialist, trade-literate and direct. Verify before sending anyone. Say what is actually available at the offered rate. Follow up after the placement, not just before it.</p>",
+        "quote": "Verify before you send anyone. Everything else is easier after that.",
+        "quote_by": "Cheryl Foley, founder",
+        "image_url": "img-cheryl-foley-portrait",
+        "image_alt": "Cheryl Foley, founder of Be Recruited and Bridge Employment Services"
+      }
+    },
+    "bridge": {
+      "type": "feature-split",
+      "settings": {
+        "title": "A Bridge Employment company."
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "kicker": "Parent company",
+            "title": "Be Recruited is a specialist brand of Bridge Employment Services.",
+            "body": "<p>Bridge Employment Services is an Alberta-registered employment agency. Be Recruited covers construction trades and apprenticeship placement. Bridge handles sales, general, office and professional roles.</p><p>Same verification standard across both. Different desks, so the trade conversations stay trade conversations.</p>",
+            "cta_label": "bridgeemployment.ca",
+            "cta_url": "https://bridgeemployment.ca",
+            "media_right": true,
+            "image_url": "img-cheryl-foley-side",
+            "image_alt": "Cheryl Foley, founder of Bridge Employment Services"
+          }
+        }
+      },
+      "block_order": [
+        "r1"
+      ]
+    },
+    "rules": {
+      "type": "values-list",
+      "settings": {
+        "kicker": "Five things. No exceptions.",
+        "title": "What we do every time.",
+        "lead": "These are not aspirations. They are the operating rules, and they are the reason contractors call back."
+      },
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "body": "We verify every safety cert, apprenticeship level and Red Seal before placement."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "body": "We follow up at 30 and 90 days, with both the contractor and the tradesperson."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "body": "We are honest with contractors about what is actually available at the rate they are offering."
+          }
+        },
+        "v4": {
+          "type": "value",
+          "settings": {
+            "body": "We do not send workers to contractors with poor training or safety reputations."
+          }
+        },
+        "v5": {
+          "type": "value",
+          "settings": {
+            "body": "We stay responsive as an Edmonton firm, not a remote national agency."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ]
+    },
+    "parallax": {
+      "type": "parallax-band",
+      "settings": {
+        "heading": "Edmonton-based. On the same time zone as your site.",
+        "image_url": "img-bg-edmonton-skyline-dusk",
+        "image_alt": "Edmonton skyline at dusk",
+        "depth": 0.3,
+        "kicker": "Edmonton desk"
+      },
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Monday to Friday, 7:00am to 6:00pm MT"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Edmonton, Alberta"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "A Bridge Employment Services company"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    "audiences": {
+      "type": "feature-split",
+      "settings": {
+        "kicker": "Five audiences. One standard.",
+        "title": "Who we work with.",
+        "sunk": true
+      },
+      "blocks": {
+        "a2": {
+          "type": "row",
+          "settings": {
+            "kicker": "Edmonton general contractors",
+            "title": "Industrial, commercial, residential.",
+            "body": "<p>Trades and apprentices across the region, matched to the ticket level the spec actually requires.</p>",
+            "image_url": "img-serve-edmonton-gc",
+            "image_alt": "Edmonton general contractor site"
+          }
+        },
+        "a3": {
+          "type": "row",
+          "settings": {
+            "kicker": "Red Seal journeypersons",
+            "title": "Work that matches the ticket.",
+            "body": "<p>Contract and permanent roles where the Red Seal is the point, not a line on a filter.</p>",
+            "image_url": "img-serve-red-seal-journeyperson",
+            "image_alt": "Red Seal journeyperson at work"
+          }
+        },
+        "a4": {
+          "type": "row",
+          "settings": {
+            "kicker": "Apprentices",
+            "title": "Sponsorship and hours.",
+            "body": "<p>Matching with sponsoring employers and support through each Alberta apprenticeship level.</p>",
+            "image_url": "img-serve-apprentice",
+            "image_alt": "Apprentice on an Alberta jobsite"
+          }
+        },
+        "a5": {
+          "type": "row",
+          "settings": {
+            "kicker": "Newcomers to Alberta",
+            "title": "Out-of-province and internationally trained.",
+            "body": "<p>Red Seal transfers, ABST recognition, and the safety tickets Alberta sites expect.</p>",
+            "image_url": "img-serve-new-to-alberta",
+            "image_alt": "Tradesperson newly arrived in Alberta"
+          }
+        },
+        "a6": {
+          "type": "row",
+          "settings": {
+            "kicker": "Indigenous tradespeople",
+            "title": "Dedicated placements.",
+            "body": "<p>Real roles with contractors carrying Indigenous procurement commitments, through Trade Winds to Success and direct networks.</p>",
+            "image_url": "img-serve-indigenous",
+            "image_alt": "Indigenous tradesperson on an Alberta site"
+          }
+        }
+      },
+      "block_order": [
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6"
+      ]
+    },
+    "network": {
+      "type": "ecosystem-logos",
+      "settings": {
+        "kicker": "The network behind the work",
+        "title": "Who we work alongside.",
+        "lead": "These are the bodies that set the standards we verify against, and the programmes we recruit through.",
+        "disclaimer": "These are not commercial affiliations, partnerships or endorsements. They are the organisations whose standards and programmes we work with and verify against."
+      },
+      "blocks": {
+        "o1": {
+          "type": "org",
+          "settings": {
+            "name": "Alberta Board of Skilled Trades"
+          }
+        },
+        "o2": {
+          "type": "org",
+          "settings": {
+            "name": "NAIT"
+          }
+        },
+        "o3": {
+          "type": "org",
+          "settings": {
+            "name": "Building Trades of Alberta"
+          }
+        },
+        "o4": {
+          "type": "org",
+          "settings": {
+            "name": "Trade Winds to Success"
+          }
+        },
+        "o5": {
+          "type": "org",
+          "settings": {
+            "name": "Women Building Futures"
+          }
+        },
+        "o6": {
+          "type": "org",
+          "settings": {
+            "name": "BuildForce Canada"
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "title": "Ready to talk?",
+        "body": "Edmonton-based, Monday to Friday. Chat replies over the weekend, answered the next business day."
+      },
+      "blocks": {
+        "b1": {
+          "type": "cta",
+          "settings": {
+            "label": "Get in touch",
+            "url": "/pages/contact",
+            "style": "solid"
+          }
+        },
+        "b2": {
+          "type": "cta",
+          "settings": {
+            "label": "See open jobs",
+            "url": "/pages/jobs",
+            "style": "ghost"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "stats",
+    "founder",
+    "bridge",
+    "rules",
+    "parallax",
+    "audiences",
+    "network",
+    "cta"
+  ]
+}

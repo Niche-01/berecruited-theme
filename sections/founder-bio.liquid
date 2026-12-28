@@ -1,0 +1,55 @@
+{%- liquid
+  assign img = section.settings.image
+  if img == blank
+    assign img = section.settings.image_url
+  endif
+-%}
+<section class="fb section section--sunk" aria-labelledby="fb-{{ section.id }}">
+  <div class="wrap fb__grid">
+    <div class="fb__media zoom-frame" data-reveal="scale">
+      {% render 'responsive-image', image: img, alt: section.settings.image_alt, sizes: '(min-width: 900px) 40vw, 100vw', width: 1200, height: 975, ratio: '4 / 5' %}
+    </div>
+    <div class="fb__copy" data-reveal="right">
+      {%- if section.settings.kicker != blank %}<p class="t-mono">{{ section.settings.kicker }}</p>{% endif -%}
+      <h2 class="t-h2" id="fb-{{ section.id }}">{{ section.settings.title }}</h2>
+      <div class="t-body fb__body">{{ section.settings.body }}</div>
+      {%- if section.settings.quote != blank -%}
+        <blockquote class="fb__quote">
+          <p>{{ section.settings.quote }}</p>
+          <cite>{{ section.settings.quote_by }}</cite>
+        </blockquote>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.fb__grid { display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+@media (min-width: 900px) { .fb__grid { grid-template-columns: 0.85fr 1.15fr; } }
+.fb__media img, .fb__media .img-placeholder { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.fb__copy { display: grid; gap: 1rem; }
+.fb__body { max-width: 58ch; display: grid; gap: 0.9rem; }
+.fb__quote {
+  margin-top: 0.75rem; padding-left: clamp(1rem, 2vw, 1.5rem);
+  border-left: 2px solid var(--color-brand); display: grid; gap: 0.6rem;
+}
+.fb__quote p { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; font-size: clamp(1.125rem, 1rem + 0.7vw, 1.5rem); line-height: 1.25; }
+.fb__quote cite { font-style: normal; font-size: 0.8125rem; color: var(--color-ink-faint); font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Founder bio",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "textarea", "id": "quote", "label": "Pull quote" },
+    { "type": "text", "id": "quote_by", "label": "Quote attribution" },
+    { "type": "image_picker", "id": "image", "label": "Portrait" },
+    { "type": "text", "id": "image_url", "label": "Theme asset name or URL (used when no image is picked)" },
+    { "type": "text", "id": "image_alt", "label": "Portrait alt text" }
+  ],
+  "presets": [{ "name": "Founder bio" }]
+}
+{% endschema %}

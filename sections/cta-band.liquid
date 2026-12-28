@@ -1,0 +1,84 @@
+<section class="ctab section ambient" aria-labelledby="ctab-title">
+  <span class="ctab__grid" aria-hidden="true"></span>
+  <hr class="arc-rule ctab__rule" aria-hidden="true">
+  <div class="wrap ctab__inner">
+    <div data-reveal="up">
+      {%- if section.settings.kicker != blank -%}
+        <p class="t-mono ctab__kicker"><i class="ctab__pip" aria-hidden="true"></i>{{ section.settings.kicker }}</p>
+      {%- endif -%}
+      <h2 class="t-h2" id="ctab-title">{{ section.settings.title }}</h2>
+      <p class="t-lead ctab__body">{{ section.settings.body }}</p>
+    </div>
+    <div class="ctab__actions" data-reveal="up" data-reveal-delay="140">
+      {%- for b in section.blocks -%}
+        {% render 'button', label: b.settings.label, url: b.settings.url, variant: b.settings.style, size: 'lg', magnetic: true, arrow: true %}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.ctab {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--color-surface-sunk); border-top: 1px solid var(--color-border);
+}
+.ctab__rule { position: absolute; top: 0; left: 0; right: 0; z-index: 1; }
+/* a warm bloom that slides behind the copy, so the closing band is not a
+   flat rectangle of sunk paper */
+.ctab::before {
+  content: ''; position: absolute; inset: -40% -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 56% at 22% 48%, rgba(var(--brick-rgb), 0.10), transparent 70%),
+    radial-gradient(38% 50% at 78% 54%, rgba(184, 149, 42, 0.12), transparent 72%);
+  animation: ctab-bloom 18s var(--ease-enter) infinite alternate;
+  will-change: transform;
+}
+@keyframes ctab-bloom {
+  from { transform: translate3d(-3%, 2%, 0) scale(1); }
+  to   { transform: translate3d(4%, -3%, 0) scale(1.12); }
+}
+/* survey grid, the same language as the page heroes */
+.ctab__grid {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(26,43,31,0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26,43,31,0.075) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(76% 86% at 76% 50%, #000 0%, transparent 74%);
+          mask-image: radial-gradient(76% 86% at 76% 50%, #000 0%, transparent 74%);
+  animation: ctab-grid 14s linear infinite;
+}
+@keyframes ctab-grid { to { background-position: 64px 64px, 64px 64px; } }
+.ctab__kicker { margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.55rem; }
+.ctab__pip {
+  width: 6px; height: 6px; flex: none; border-radius: var(--radius-pill);
+  background: var(--color-brand); animation: hero-pip 2.6s var(--ease-hover) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ctab::before, .ctab__grid, .ctab__pip { animation: none; }
+}
+.ctab__inner { position: relative; z-index: 1; display: grid; gap: clamp(2rem, 4vw, 3.5rem); align-items: end; }
+@media (min-width: 900px) { .ctab__inner { grid-template-columns: 1.2fr 1fr; } }
+.ctab__body { margin-top: 1rem; max-width: 46ch; }
+.ctab__actions { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+@media (max-width: 599px) { .ctab__actions .btn { flex: 1 1 100%; justify-content: center; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "CTA band",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Ready when you are." },
+    { "type": "textarea", "id": "body", "label": "Body" }
+  ],
+  "blocks": [
+    { "type": "cta", "name": "Button", "settings": [
+      { "type": "text", "id": "label", "label": "Label" },
+      { "type": "url", "id": "url", "label": "Link" },
+      { "type": "select", "id": "style", "label": "Style", "options": [{"value":"solid","label":"Solid"},{"value":"ghost","label":"Ghost"}], "default": "solid" }
+    ]}
+  ],
+  "presets": [{ "name": "CTA band" }]
+}
+{% endschema %}

@@ -1,0 +1,117 @@
+{%- liquid
+  assign ph_img = section.settings.image
+  if ph_img == blank
+    assign ph_img = section.settings.image_url
+  endif
+-%}
+<section class="phero{% if ph_img == blank %} phero--plain{% endif %}">
+  <span class="phero__grid" aria-hidden="true"></span>
+  {%- if ph_img != blank -%}
+    <div class="phero__scene parallax" aria-hidden="true">
+      <div class="phero__plate parallax__layer" data-depth="0.18">
+        {% render 'responsive-image', image: ph_img, alt: '', class: 'phero__photo plate-drift', sizes: '(min-width: 1000px) 46vw, 100vw', width: 1600, height: 1100, loading: 'eager', fetchpriority: 'high' %}
+        <span class="phero__fade"></span>
+        <span class="plate-sweep"></span>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="wrap phero__inner">
+    <div data-reveal="up">
+      {%- if section.settings.kicker != blank -%}
+        <p class="t-mono phero__kicker"><i class="phero__pip" aria-hidden="true"></i>{{ section.settings.kicker }}</p>
+      {%- endif -%}
+      <h1 class="phero__h1" data-split="lines">{{ section.settings.title }}</h1>
+      {%- if section.settings.lead != blank -%}<p class="t-lead phero__lead">{{ section.settings.lead }}</p>{%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <div class="phero__ctas">
+          {% render 'button', label: section.settings.cta_label, url: section.settings.cta_url, size: 'lg', magnetic: true, arrow: true %}
+          {%- if section.settings.cta2_label != blank -%}
+            {% render 'button', label: section.settings.cta2_label, url: section.settings.cta2_url, variant: 'ghost', size: 'lg', magnetic: true %}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+  <hr class="arc-rule" aria-hidden="true">
+</section>
+
+{% stylesheet %}
+.phero {
+  /* grid, not flex: the trailing <hr class="arc-rule"> is a sibling of the
+     content and as a flex item it halved the text column. */
+  position: relative; isolation: isolate; display: grid; align-content: end;
+  min-height: clamp(440px, 68svh, 720px); padding-top: 72px;
+  background: radial-gradient(110% 80% at 74% 4%, var(--paper-0), var(--color-surface) 62%);
+}
+.phero__scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+/* inset bleed gives the scroll-linked parallax room to travel without
+   exposing an edge; .parallax__layer's own -12% is overridden by the
+   desktop rule below, so it is restated here. */
+.phero__plate { position: absolute; inset: -9% 0; overflow: hidden; }
+.phero__photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+/* blueprint ground under the copy: the same survey-line language as the home
+   hero's 3D scene, at a fraction of the cost */
+.phero__grid {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(26,43,31,0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26,43,31,0.11) 1px, transparent 1px);
+  background-size: 76px 76px;
+  -webkit-mask-image: radial-gradient(86% 76% at 18% 44%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(86% 76% at 18% 44%, #000 0%, transparent 72%);
+  animation: phero-grid 12s linear infinite;
+}
+@keyframes phero-grid { to { background-position: 76px 76px, 76px 76px; } }
+.phero__fade {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--color-surface) 0%, rgba(247,248,245,0.97) 36%, rgba(247,248,245,0.55) 58%, rgba(247,248,245,0.08) 80%),
+              linear-gradient(to top, var(--color-surface) 1%, transparent 24%);
+}
+@media (min-width: 1000px) {
+  .phero__plate { left: auto; right: 0; width: 47%; inset-block: -9%; }
+  .phero__fade { background: linear-gradient(90deg, var(--color-surface) 0%, rgba(247,248,245,0.6) 20%, rgba(247,248,245,0) 52%); }
+}
+@media (max-width: 999px) {
+  .phero__fade { background: linear-gradient(170deg, rgba(247,248,245,0.96) 42%, rgba(247,248,245,0.8) 72%, rgba(247,248,245,0.55)); }
+}
+.phero--plain { min-height: 0; align-content: start; padding-top: clamp(7rem, 16vh, 10rem); }
+.phero__inner { padding-block: clamp(3rem, 8vh, 5.5rem); }
+.phero--plain .phero__inner { padding-block: 0 clamp(2.5rem, 6vh, 4rem); }
+.phero__inner > div { max-width: min(100%, 58ch); }
+.phero__kicker { margin-bottom: 1.25rem; display: inline-flex; align-items: center; gap: 0.55rem; }
+.phero__pip {
+  width: 6px; height: 6px; flex: none; background: var(--color-brand);
+  animation: hero-pip 2.6s var(--ease-hover) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phero__grid, .phero__pip { animation: none; }
+}
+.phero__h1 { max-width: 30ch; font-size: clamp(1.5rem, 0.6rem + 3.6vw, 3.5rem); }
+/* Author line breaks are a desktop composition device; on a phone they only
+   make an already-narrow measure shorter. */
+@media (max-width: 599px) { .phero__h1 br { display: none; } }
+.phero__lead { margin-top: clamp(1.25rem, 2vw, 1.75rem); max-width: 48ch; }
+.phero__ctas { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: clamp(1.75rem, 3vw, 2.25rem); }
+@media (max-width: 599px) { .phero__ctas .btn { flex: 1 1 100%; justify-content: center; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero (page)",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "textarea", "id": "title", "label": "Headline (use <br> for line breaks)" },
+    { "type": "textarea", "id": "lead", "label": "Lead" },
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "image_url", "label": "Theme asset name or URL (used when no image is picked)" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "cta_label", "label": "Primary CTA label" },
+    { "type": "url", "id": "cta_url", "label": "Primary CTA link" },
+    { "type": "text", "id": "cta2_label", "label": "Secondary CTA label" },
+    { "type": "url", "id": "cta2_url", "label": "Secondary CTA link" }
+  ],
+  "presets": [{ "name": "Hero (page)" }]
+}
+{% endschema %}

@@ -1,0 +1,78 @@
+<section class="aud section ambient" aria-labelledby="aud-title">
+  <div class="wrap">
+    <h2 class="aud__title t-h2" id="aud-title" data-reveal="up">
+      <span class="t-mark">{{ 'home.audience_title' | t }}</span>
+    </h2>
+
+    <div class="aud__grid">
+      {%- for b in section.blocks -%}
+        <a class="aud__card arc-border hov panel panel--hover" href="{{ b.settings.url }}" data-reveal="up" data-tilt {{ b.shopify_attributes }}>
+          <div class="aud__media zoom-frame zoom-frame--hover">
+            {%- liquid
+              assign a_img = b.settings.image
+              if a_img == blank
+                assign a_img = b.settings.image_url
+              endif
+            -%}
+            {% render 'responsive-image', image: a_img, alt: b.settings.image_alt, sizes: '(min-width: 900px) 50vw, 100vw', width: 1200, height: 900, ratio: '4 / 3' %}
+          </div>
+          <div class="aud__body">
+            <span class="t-mono">{{ b.settings.kicker }}</span>
+            <h3 class="t-h3">{{ b.settings.title }}</h3>
+            <p class="t-body">{{ b.settings.body }}</p>
+            <span class="link-sweep aud__cta">{{ b.settings.cta }}<span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.aud__title { max-width: 16ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.aud__grid { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); }
+@media (min-width: 900px) {
+  .aud__grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
+}
+.aud__card {
+  display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+/* Live arc tracing the card edge: a conic gradient masked to a 1.5px ring, so
+   the weld bead runs the frame continuously instead of only on hover. The
+   angle needs @property to be animatable; without it the arc simply sits
+   still, which still reads as a lit edge. */
+/* arc border, tick list and icon badge all come from animations.css */ }
+@media (prefers-reduced-motion: reduce) { .aud__card::after { display: none; } }
+.aud__media img, .aud__media .img-placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.aud__body { padding: clamp(1.5rem, 3vw, 2.25rem); display: grid; gap: 0.75rem; align-content: start; }
+.aud__body h3 { margin-top: 0.25rem; }
+.aud__cta { margin-top: 0.5rem; color: var(--color-brand); }
+.aud__card:hover .aud__cta::after { transform: scaleX(1); transform-origin: left; }
+.aud__card:hover .aud__cta .arrow { transform: translateX(5px); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Audience split",
+  "max_blocks": 2,
+  "blocks": [
+    {
+      "type": "audience",
+      "name": "Audience",
+      "settings": [
+        { "type": "text", "id": "kicker", "label": "Kicker" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "body", "label": "Body" },
+        { "type": "text", "id": "cta", "label": "Link label" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_url", "label": "Theme asset name or URL (used when no image is picked)" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Audience split" }]
+}
+{% endschema %}

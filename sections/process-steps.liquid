@@ -1,0 +1,89 @@
+<section class="proc section section--sunk" aria-labelledby="proc-title">
+  <div class="wrap">
+    <header class="proc__head" data-reveal="up">
+      <h2 class="t-h2" id="proc-title">{{ section.settings.title }}</h2>
+      {%- if section.settings.lead != blank -%}<p class="t-lead">{{ section.settings.lead }}</p>{%- endif -%}
+    </header>
+
+    <div class="proc__cols">
+      {%- assign groups = 'contractors,tradespeople' | split: ',' -%}
+      {%- for g in groups -%}
+        <div class="proc__col" data-reveal="up">
+          <h3 class="t-mono proc__label">
+            {%- if g == 'contractors' -%}{{ section.settings.label_a }}{%- else -%}{{ section.settings.label_b }}{%- endif -%}
+          </h3>
+          <ol class="proc__list" data-track>
+            <span class="track-line proc__line" aria-hidden="true"></span>
+            {%- assign n = 0 -%}
+            {%- for b in section.blocks -%}
+              {%- if b.settings.group == g -%}
+                {%- assign n = n | plus: 1 -%}
+                <li class="proc__step hov" data-reveal="up" style="--i: {{ forloop.index0 }}" {{ b.shopify_attributes }}>
+                  <span class="proc__num t-num" aria-hidden="true">{{ n }}</span>
+                  <div class="proc__step-body">
+                    <span class="proc__icon icon-badge">{% render 'icon', icon: b.settings.icon, size: 22 %}</span>
+                    <h4 class="t-h4">{{ b.settings.title }}</h4>
+                    <p class="t-body">{{ b.settings.body }}</p>
+                  </div>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ol>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.proc__head { max-width: 46ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1rem; }
+.proc__cols { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+@media (min-width: 900px) { .proc__cols { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); } }
+.proc__label { margin-bottom: 1.75rem; }
+.proc__list { position: relative; display: grid; gap: clamp(1.75rem, 3vw, 2.75rem); padding-left: 3.25rem; }
+.proc__line { left: 11px; top: 0.6rem; bottom: 2.5rem; width: 2px; }
+.proc__step { position: relative; }
+.proc__num {
+  position: absolute; left: -3.25rem; top: -0.1rem; width: 24px; height: 24px;
+  display: grid; place-content: center; font-size: 0.6875rem;
+  background: var(--color-surface-sunk); border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill); color: var(--color-ink-muted);
+  transition: color var(--dur-hover) var(--ease-hover), border-color var(--dur-hover) var(--ease-hover),
+              background-color var(--dur-hover) var(--ease-hover);
+}
+.proc__step.is-visible .proc__num { color: var(--color-brand); border-color: var(--color-brand); }
+.proc__step-body { display: grid; gap: 0.5rem; }
+.proc__icon { margin-bottom: 0.35rem; }
+/* the step marker is a pill now, and lights with the badge on hover */
+.proc__step.hov:hover .proc__num {
+  color: var(--color-on-brand); background: var(--color-brand); border-color: var(--color-brand);
+}
+@media (prefers-reduced-motion: reduce) {
+  .proc__line::after { transform: scaleY(1) !important; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Process steps",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "How a placement actually runs." },
+    { "type": "textarea", "id": "lead", "label": "Lead" },
+    { "type": "text", "id": "label_a", "label": "Column A label", "default": "If you need workers" },
+    { "type": "text", "id": "label_b", "label": "Column B label", "default": "If you need work" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "select", "id": "group", "label": "Column", "options": [{ "value": "contractors", "label": "Contractors" }, { "value": "tradespeople", "label": "Tradespeople" }], "default": "contractors" },
+        { "type": "text", "id": "icon", "label": "Icon key", "default": "wrench" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "body", "label": "Body" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Process steps" }]
+}
+{% endschema %}

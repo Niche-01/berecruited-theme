@@ -1,0 +1,84 @@
+<section class="td section" aria-labelledby="td-title">
+  <div class="wrap">
+    <header class="td__head" data-reveal="up">
+      <h2 class="t-h2" id="td-title">{{ section.settings.title }}</h2>
+      {%- if section.settings.lead != blank %}<p class="t-lead">{{ section.settings.lead }}</p>{% endif -%}
+    </header>
+
+    <div class="td__list">
+      {%- for b in section.blocks -%}
+        <article class="td__trade" id="{{ b.settings.anchor }}" data-reveal="up" {{ b.shopify_attributes }}>
+          <div class="td__bar">
+            <span class="td__icon">{% render 'icon', icon: b.settings.icon, size: 26 %}</span>
+            <h3 class="t-h3">{{ b.settings.title }}</h3>
+            <span class="td__rate t-num">{{ b.settings.rate }}</span>
+          </div>
+          <div class="td__grid">
+            <p class="t-body td__why">{{ b.settings.body }}</p>
+            <div class="td__col">
+              <h4 class="t-mono">Certifications</h4>
+              <ul>
+                {%- assign cs = b.settings.certs | split: '|' -%}
+                {%- for c in cs -%}<li>{% render 'icon', icon: 'certificate', size: 15 %}<span>{{ c | strip }}</span></li>{%- endfor -%}
+              </ul>
+            </div>
+            <div class="td__col">
+              <h4 class="t-mono">Typical roles</h4>
+              <ul>
+                {%- assign rs = b.settings.roles | split: '|' -%}
+                {%- for r in rs -%}<li>{% render 'icon', icon: 'check', size: 15 %}<span>{{ r | strip }}</span></li>{%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.td__head { max-width: 50ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1rem; }
+.td__list { display: grid; }
+.td__trade {
+  padding-block: clamp(2rem, 4vw, 3.25rem); border-top: 1px solid var(--color-border);
+  scroll-margin-top: 96px;
+}
+.td__trade:last-child { border-bottom: 1px solid var(--color-border); }
+.td__bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; margin-bottom: 1.5rem; }
+.td__icon { color: var(--color-brand); align-self: center; display: inline-flex; transition: transform 500ms var(--ease-enter); }
+.td__trade:hover .td__icon { transform: translateY(-3px) rotate(-6deg); }
+.td__rate { font-size: 0.9375rem; color: var(--color-brand); white-space: nowrap; font-weight: 500; }
+/* nowrap is fine for "$32-44/hr" but silently clips the long ones
+   ("$38/hr average, CWB premiums apply") once the column narrows. */
+@media (max-width: 899px) { .td__rate { white-space: normal; overflow-wrap: anywhere; } }
+.td__grid { display: grid; gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+@media (min-width: 900px) { .td__grid { grid-template-columns: 1.3fr 1fr 1fr; } }
+.td__why { max-width: 52ch; }
+.td__col h4 { margin-bottom: 0.75rem; }
+.td__col ul { display: grid; gap: 0.45rem; }
+.td__col li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.55rem; align-items: start; font-size: 0.875rem; color: var(--color-ink-muted); }
+.td__col svg { color: var(--color-brand-dim); margin-top: 0.25rem; }
+@media (max-width: 599px) {
+  .td__bar { grid-template-columns: auto minmax(0, 1fr); }
+  .td__rate { grid-column: 2; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trades detail",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "lead", "label": "Lead" }
+  ],
+  "blocks": [ { "type": "trade", "name": "Trade", "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "text", "id": "icon", "label": "Icon key", "default": "wrench" },
+    { "type": "text", "id": "title", "label": "Trade" },
+    { "type": "text", "id": "rate", "label": "Rate" },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "textarea", "id": "certs", "label": "Certifications (separated by |)" },
+    { "type": "textarea", "id": "roles", "label": "Typical roles (separated by |)" } ]} ],
+  "presets": [{ "name": "Trades detail" }]
+}
+{% endschema %}

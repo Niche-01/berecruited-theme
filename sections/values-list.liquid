@@ -1,0 +1,48 @@
+<section class="vl section" aria-labelledby="vl-{{ section.id }}">
+  <div class="wrap vl__grid">
+    <div class="vl__head" data-reveal="up">
+      {%- if section.settings.kicker != blank %}<p class="t-mono">{{ section.settings.kicker }}</p>{% endif -%}
+      <h2 class="t-h2" id="vl-{{ section.id }}">{{ section.settings.title }}</h2>
+      {%- if section.settings.lead != blank %}<p class="t-lead">{{ section.settings.lead }}</p>{% endif -%}
+    </div>
+    <ol class="vl__list" data-track>
+      <span class="track-line vl__line" aria-hidden="true"></span>
+      {%- for b in section.blocks -%}
+        <li class="vl__item" data-reveal="up" {{ b.shopify_attributes }}>
+          <span class="vl__num t-num" aria-hidden="true">{{ forloop.index }}</span>
+          <p>{{ b.settings.body }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% stylesheet %}
+.vl__grid { display: grid; gap: clamp(2rem, 4vw, 4rem); }
+@media (min-width: 900px) { .vl__grid { grid-template-columns: 0.8fr 1.2fr; align-items: start; } }
+.vl__head { display: grid; gap: 1rem; }
+.vl__list { position: relative; display: grid; gap: clamp(1.5rem, 2.5vw, 2.25rem); padding-left: 3.25rem; }
+.vl__line { left: 11px; top: 0.5rem; bottom: 1.5rem; width: 2px; }
+.vl__item { position: relative; }
+.vl__item p { font-size: clamp(1rem, 0.95rem + 0.35vw, 1.1875rem); color: var(--color-ink); max-width: 58ch; }
+.vl__num {
+  position: absolute; left: -3.25rem; top: 0.1rem; width: 24px; height: 24px;
+  display: grid; place-content: center; font-size: 0.6875rem;
+  background: var(--color-surface); border: 1px solid var(--color-border-strong); color: var(--color-ink-muted);
+  transition: color 420ms var(--ease-enter), border-color 420ms var(--ease-enter);
+}
+.vl__item.is-visible .vl__num { color: var(--color-brand); border-color: var(--color-brand); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Numbered values",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "lead", "label": "Lead" }
+  ],
+  "blocks": [ { "type": "value", "name": "Value", "settings": [ { "type": "textarea", "id": "body", "label": "Body" } ] } ],
+  "presets": [{ "name": "Numbered values" }]
+}
+{% endschema %}

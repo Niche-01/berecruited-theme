@@ -1,0 +1,109 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Be Recruited",
+    "theme_version": "1.0.0",
+    "theme_author": "Photon Motion Inc.",
+    "theme_documentation_url": "https://berecruited.ca",
+    "theme_support_url": "https://berecruited.ca/contact"
+  },
+  {
+    "name": "Brand palette",
+    "settings": [
+      { "type": "paragraph", "content": "Derived from the Be Recruited logo. Brick is the single accent; gold is the heat highlight used in motion only." },
+      { "type": "color", "id": "color_surface", "label": "Page background", "default": "#F7F8F5" },
+      { "type": "color", "id": "color_surface_raised", "label": "Raised surface", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_surface_sunk", "label": "Sunken surface", "default": "#EBEEE7" },
+      { "type": "color", "id": "color_border", "label": "Border", "default": "#D4D9CC" },
+      { "type": "color", "id": "color_ink", "label": "Body text", "default": "#121A14" },
+      { "type": "color", "id": "color_ink_muted", "label": "Muted text", "default": "#4B5750" },
+      { "type": "color", "id": "color_brand", "label": "Accent (brick)", "default": "#881A1A" },
+      { "type": "color", "id": "color_brand_dim", "label": "Accent, deep", "default": "#6B1414" },
+      { "type": "color", "id": "color_urgent", "label": "Urgent (brick)", "default": "#A82424" },
+      { "type": "color", "id": "color_success", "label": "Success (forest)", "default": "#216B31" }
+    ]
+  },
+  {
+    "name": "Brand assets",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo (landscape)" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "text", "id": "tagline", "label": "Footer tagline", "default": "Alberta's trades recruiter. We verify every ticket, every safety cert, every apprenticeship level before anyone works on your site." }
+    ]
+  },
+  {
+    "name": "Contact",
+    "settings": [
+      { "type": "text", "id": "contact_email", "label": "Email", "default": "hello@berecruited.ca" },
+      { "type": "text", "id": "contact_city", "label": "City", "default": "Edmonton, Alberta" },
+      { "type": "text", "id": "hours", "label": "Hours", "default": "Monday to Friday, 7:00am to 6:00pm MT" },
+      { "type": "url", "id": "parent_company_url", "label": "Bridge Employment URL" },
+      { "type": "url", "id": "agency_url", "label": "Agency credit URL" },
+      { "type": "url", "id": "builder_url", "label": "Build credit URL" }
+    ]
+  },
+  {
+    "name": "Headline statistics",
+    "settings": [
+      { "type": "paragraph", "content": "TODO - CLIENT INPUT REQUIRED. The live site renders these as zeros. Leave blank until Cheryl supplies verifiable figures; blank stats are hidden rather than shown as 0." },
+      { "type": "text", "id": "stat_shortfall", "label": "TODO: BuildForce Canada worker shortfall through 2030" },
+      { "type": "text", "id": "stat_shortfall_label", "label": "Shortfall label", "default": "Alberta worker shortfall through 2030" },
+      { "type": "text", "id": "stat_projects", "label": "TODO: Value of Alberta resource projects in progress" },
+      { "type": "text", "id": "stat_projects_label", "label": "Projects label", "default": "In Alberta resource projects underway" },
+      { "type": "text", "id": "stat_years", "label": "Years of recruiting experience", "default": "20" },
+      { "type": "text", "id": "stat_years_label", "label": "Years label", "default": "Years recruiting in Alberta" },
+      { "type": "text", "id": "stat_verified", "label": "TODO: Percent of credentials verified before placement" },
+      { "type": "text", "id": "stat_verified_label", "label": "Verified label", "default": "Credentials verified before placement" },
+      { "type": "text", "id": "stat_target", "label": "TODO: Tradesperson placement target" },
+      { "type": "text", "id": "stat_target_label", "label": "Target label", "default": "Tradesperson placement target" },
+      { "type": "text", "id": "stat_followup", "label": "Follow-up cadence", "default": "30 / 90" },
+      { "type": "text", "id": "stat_followup_label", "label": "Follow-up label", "default": "Day follow-ups after placement" }
+    ]
+  },
+  {
+    "name": "Forms",
+    "settings": [
+      { "type": "paragraph", "content": "Shopify's native contact form cannot accept file uploads. Choose how resumes reach the recruiter." },
+      {
+        "type": "select", "id": "resume_mode", "label": "Resume handling",
+        "options": [
+          { "value": "mailto", "label": "Email fallback (no upload, default)" },
+          { "value": "app", "label": "Form app endpoint" },
+          { "value": "endpoint", "label": "Custom upload endpoint" }
+        ],
+        "default": "mailto"
+      },
+      { "type": "url", "id": "resume_endpoint", "label": "Upload endpoint URL (app or custom)" },
+      { "type": "text", "id": "resume_max_mb", "label": "Max resume size (MB)", "default": "5" }
+    ]
+  },
+  {
+    "name": "Chat assistant",
+    "settings": [
+      { "type": "paragraph", "content": "The assistant from berecruited.ca is reproduced here. Shopify themes cannot host an API, so point the widget at the existing backend below. That host must allow this store's domain via CORS." },
+      { "type": "checkbox", "id": "chat_enabled", "label": "Show chat launcher", "default": true },
+      { "type": "text", "id": "chat_api_base", "label": "Chat API base URL", "info": "e.g. https://berecruited.ca - the widget calls {base}/api/chat and {base}/api/chatbot-config. Leave empty to show the email fallback." },
+      { "type": "html", "id": "chat_embed", "label": "Third-party embed (optional, overrides the built-in assistant)" },
+      { "type": "header", "content": "Recruite CRM" },
+      { "type": "text", "id": "crm_endpoint", "label": "CRM base URL", "info": "e.g. https://recruite-crm.vercel.app - forms post to {base}/api/intake. Leave empty and every form posts to Shopify exactly as it does today." },
+      { "type": "text", "id": "crm_site_slug", "label": "CRM site slug", "default": "berecruited" }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      { "type": "checkbox", "id": "motion_enabled", "label": "Enable animations", "default": true },
+      { "type": "checkbox", "id": "hero_3d", "label": "Enable the 3D hero scene", "default": true },
+      { "type": "checkbox", "id": "smooth_scroll", "label": "Enable smooth scrolling", "default": true },
+      { "type": "range", "id": "hero_particles", "label": "Hero particle density", "min": 40, "max": 100, "step": 10, "unit": "%", "default": 80 }
+    ]
+  },
+  {
+    "name": "SEO and social",
+    "settings": [
+      { "type": "text", "id": "meta_title_suffix", "label": "Title suffix", "default": "Be Recruited" },
+      { "type": "textarea", "id": "meta_description", "label": "Default meta description", "default": "Alberta's specialized trades recruiter. Verified Red Seal tickets, apprenticeship levels and safety certs before anyone goes on site." },
+      { "type": "image_picker", "id": "og_image", "label": "Social share image" }
+    ]
+  }
+]

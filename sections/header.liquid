@@ -1,0 +1,172 @@
+<header class="hdr" data-header role="banner">
+  <div class="hdr__inner wrap">
+    <a class="hdr__logo" href="{{ routes.root_url }}" aria-label="Be Recruited, home">
+      {%- if settings.logo -%}
+        <img class="hdr__logo-img" src="{{ settings.logo | image_url: width: 560 }}" width="246" height="44" alt="Be Recruited">
+      {%- else -%}
+        {%- comment -%}
+          The full lockup, exactly as berecruited.ca renders it: bars, wordmark,
+          gold rule and the PROFESSIONAL TRADES RECRUITMENT line. Served at 3x
+          so the tagline stays legible at header scale.
+        {%- endcomment -%}
+        <img class="hdr__logo-img" src="{{ 'logo-berecruited-full.png' | asset_url }}"
+             srcset="{{ 'logo-berecruited-full.png' | asset_url }} 1x, {{ 'logo-berecruited-full@2x.png' | asset_url }} 2x, {{ 'logo-berecruited-full@3x.png' | asset_url }} 3x"
+             width="239" height="56" alt="Be Recruited, professional trades recruitment">
+      {%- endif -%}
+    </a>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      <a href="/pages/for-contractors">{{ 'nav.contractors' | t }}</a>
+      <a href="/pages/for-tradespeople">{{ 'nav.tradespeople' | t }}</a>
+      <a href="/pages/jobs">{{ 'nav.jobs' | t }}</a>
+      <a href="/pages/trades">{{ 'nav.trades' | t }}</a>
+      <a href="/pages/about">{{ 'nav.about' | t }}</a>
+      <a href="/pages/contact">{{ 'nav.contact' | t }}</a>
+    </nav>
+
+    <div class="hdr__end">
+      <button class="btn hdr__chat" type="button" data-chat-open>{{ 'nav.chat' | t }}</button>
+      <button class="hdr__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ 'a11y.menu_open' | t }}"
+              data-label-open="{{ 'a11y.menu_open' | t | escape }}" data-label-close="{{ 'a11y.menu_close' | t | escape }}">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="mobile-menu" data-menu hidden>
+    <nav class="menu__nav wrap" aria-label="Mobile">
+      <a href="/pages/for-contractors" style="--i:0">{{ 'nav.contractors' | t }}</a>
+      <a href="/pages/for-tradespeople" style="--i:1">{{ 'nav.tradespeople' | t }}</a>
+      <a href="/pages/jobs" style="--i:2">{{ 'nav.jobs' | t }}</a>
+      <a href="/pages/trades" style="--i:3">{{ 'nav.trades' | t }}</a>
+      <a href="/pages/about" style="--i:4">{{ 'nav.about' | t }}</a>
+      <a href="/pages/contact" style="--i:5">{{ 'nav.contact' | t }}</a>
+    </nav>
+    <div class="menu__foot wrap">
+      <a class="link-sweep" href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>
+      <span class="t-mono">{{ settings.contact_city }}</span>
+    </div>
+  </div>
+</header>
+
+{% stylesheet %}
+.hdr {
+  position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-header);
+  /* a paper fade so nav stays legible over a hero photograph */
+  background: linear-gradient(to bottom, var(--color-surface) 12%, rgba(247,248,245,0.72) 62%, rgba(247,248,245,0));
+  transition: transform 420ms var(--ease-hover), background-color 300ms var(--ease-hover), border-color 300ms var(--ease-hover);
+  border-bottom: 1px solid transparent;
+}
+.hdr.is-solid { background: rgba(247, 248, 245, 0.9); backdrop-filter: blur(14px); border-bottom-color: var(--color-border); }
+.hdr.is-hidden { transform: translateY(-101%); }
+/* The menu is a sibling inside .hdr, which owns the stacking context, so the
+   bar must be lifted above it or the open menu hides the logo and close button. */
+.hdr__inner { position: relative; z-index: 2; display: flex; align-items: center; gap: 1.5rem; height: 72px; }
+@media (max-width: 1023px) { .hdr__inner { height: 64px; } }
+
+.hdr__logo { flex: none; display: flex; align-items: center; }
+.hdr__logo-img { height: clamp(36px, 3.6vw, 54px); width: auto; }
+
+.hdr__nav { display: none; margin-left: auto; gap: clamp(1rem, 2vw, 2rem); align-items: center; white-space: nowrap; }
+@media (min-width: 1100px) { .hdr__nav { display: flex; } }
+.hdr__nav a {
+  position: relative; font-size: 0.9375rem; font-weight: 500; color: var(--color-ink-muted);
+  transition: color var(--dur-hover) var(--ease-hover); padding-block: 0.5rem;
+}
+.hdr__nav a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--color-brand);
+  transform: scaleX(0); transform-origin: right; transition: transform 380ms var(--ease-hover);
+}
+.hdr__nav a:hover { color: var(--color-ink); }
+.hdr__nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.hdr__end { display: flex; align-items: center; gap: 0.75rem; margin-left: auto; }
+@media (min-width: 1100px) { .hdr__end { margin-left: 0; } }
+.hdr__chat { min-height: 44px; padding: 0.6rem 1.1rem; font-size: 0.875rem; }
+@media (max-width: 599px) { .hdr__chat { display: none; } }
+
+.hdr__burger {
+  width: 44px; height: 44px; display: grid; place-content: center; gap: 6px; flex: none;
+}
+@media (min-width: 1100px) { .hdr__burger { display: none; } }
+.hdr__burger span {
+  display: block; width: 24px; height: 2px; background: var(--color-ink);
+  transition: transform 320ms var(--ease-hover), opacity 220ms var(--ease-hover);
+}
+.hdr__burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.hdr__burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+.menu {
+  position: fixed; inset: 0; z-index: 1;
+  background: var(--color-surface); display: flex; flex-direction: column; justify-content: center; gap: 2rem;
+  opacity: 0; transition: opacity 320ms var(--ease-hover);
+}
+.menu[hidden] { display: none; }
+.menu.is-open { opacity: 1; }
+.menu__nav { display: grid; gap: 0.35rem; }
+.menu__nav a {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em;
+  font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.1; color: var(--color-ink);
+  opacity: 0; transform: translateY(26px);
+  transition: opacity 520ms var(--ease-enter), transform 520ms var(--ease-enter), color 200ms;
+  transition-delay: calc(var(--i) * 55ms + 80ms);
+}
+.menu.is-open .menu__nav a { opacity: 1; transform: none; }
+.menu__nav a:active, .menu__nav a:hover { color: var(--color-brand); }
+.menu__foot {
+  display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between;
+  padding-top: 1.5rem; border-top: 1px solid var(--color-border); margin-top: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu__nav a { opacity: 1 !important; transform: none !important; }
+  .hdr { transition: none; }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  var hdr = document.querySelector('[data-header]');
+  var toggle = document.querySelector('[data-menu-toggle]');
+  var menu = document.querySelector('[data-menu]');
+  if (!hdr) return;
+
+  // solidify + hide-on-scroll-down, via IntersectionObserver sentinel + rAF-gated scroll
+  var last = window.scrollY, ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      hdr.classList.toggle('is-solid', y > 24);
+      var down = y > last && y > 240 && !document.body.classList.contains('is-locked');
+      hdr.classList.toggle('is-hidden', down);
+      last = y;
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (!toggle || !menu) return;
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
+    document.body.classList.toggle('is-locked', open);
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(function () { menu.classList.add('is-open'); });
+      menu.querySelector('a').focus({ preventScroll: true });
+    } else {
+      menu.classList.remove('is-open');
+      setTimeout(function () { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 320);
+    }
+  }
+  toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
+})();
+{% endjavascript %}
+
+{% schema %}
+{ "name": "Header", "settings": [], "blocks": [] }
+{% endschema %}

@@ -1,0 +1,31 @@
+{%- comment -%}
+  Params: name (contact[...] key), label, type, required, help, autocomplete,
+  inputmode, options (comma list, renders a select), rows (renders a textarea)
+{%- endcomment -%}
+{%- liquid
+  assign t = type | default: 'text'
+  assign id = 'f-' | append: uid | append: '-' | append: name | handleize
+-%}
+<div class="field">
+  <label for="{{ id }}">
+    {{ label }}
+    {%- if required %} <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> ({{ 'forms.required' | t }})</span>{% endif -%}
+  </label>
+
+  {%- if options != blank -%}
+    <select id="{{ id }}" name="contact[{{ name }}]"{% if required %} required{% endif %}>
+      <option value="">{{ 'forms.select_placeholder' | t }}</option>
+      {%- assign opts = options | split: ',' -%}
+      {%- for o in opts -%}<option value="{{ o | strip | escape }}">{{ o | strip }}</option>{%- endfor -%}
+    </select>
+  {%- elsif rows -%}
+    <textarea id="{{ id }}" name="contact[{{ name }}]" rows="{{ rows }}"{% if required %} required{% endif %}></textarea>
+  {%- else -%}
+    <input id="{{ id }}" type="{{ t }}" name="contact[{{ name }}]"
+      {% if required %}required{% endif %}
+      {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+      {% if inputmode %}inputmode="{{ inputmode }}"{% endif %}>
+  {%- endif -%}
+
+  {%- if help != blank -%}<p class="help">{{ help }}</p>{%- endif -%}
+</div>

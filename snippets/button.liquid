@@ -1,0 +1,33 @@
+{%- liquid
+  assign cls = 'btn'
+  if variant == 'ghost'
+    assign cls = 'btn btn--ghost'
+  endif
+  if variant == 'urgent'
+    assign cls = 'btn btn--urgent'
+  endif
+  if size == 'lg'
+    assign cls = cls | append: ' btn--lg'
+  endif
+  if magnetic
+    assign cls = cls | append: ' magnetic'
+  endif
+  if block
+    assign cls = cls | append: ' btn--block'
+  endif
+-%}
+{%- comment -%}
+  url: '#chat' opens the chat panel rather than jumping to a dead anchor, so a
+  "Chat with us" CTA behaves the same wherever it is placed from the editor.
+{%- endcomment -%}
+{%- if url == '#chat' -%}
+  <button class="{{ cls }}" type="button" data-chat-open aria-controls="chat-panel" aria-expanded="false">
+    <span>{{ label }}</span>
+    {%- if arrow %}<span class="arrow" aria-hidden="true">&rarr;</span>{% endif -%}
+  </button>
+{%- else -%}
+  <a class="{{ cls }}" href="{{ url | default: '#' }}"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>
+    <span>{{ label }}</span>
+    {%- if arrow %}<span class="arrow" aria-hidden="true">&rarr;</span>{% endif -%}
+  </a>
+{%- endif -%}

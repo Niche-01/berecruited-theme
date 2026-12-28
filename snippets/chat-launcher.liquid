@@ -1,0 +1,351 @@
+{%- if settings.chat_enabled -%}
+<button class="chat-fab" type="button" data-chat-open aria-controls="chat-panel" aria-expanded="false">
+  <span class="chat-fab__halo" aria-hidden="true"></span>
+  <span class="chat-fab__icon" aria-hidden="true">
+    {%- comment -%} purpose-built so the three dots can be staggered individually {%- endcomment -%}
+    <svg class="chat-fab__bubble" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+      <path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.4-1.2A8.8 8.8 0 1 0 12 3.2Z"
+            stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="8.2"  cy="12" r="1.25" fill="currentColor" class="chat-fab__dot" style="--d:0"/>
+      <circle cx="12"   cy="12" r="1.25" fill="currentColor" class="chat-fab__dot" style="--d:1"/>
+      <circle cx="15.8" cy="12" r="1.25" fill="currentColor" class="chat-fab__dot" style="--d:2"/>
+    </svg>
+    <svg class="chat-fab__close" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="chat-fab__label">{{ 'chat.launch' | t }}</span>
+</button>
+
+<aside class="chat-panel" id="chat-panel" data-chat-panel hidden
+  aria-label="{{ 'chat.title' | t }}"
+  data-api="{{ settings.chat_api_base | default: '' | strip }}"
+  {%- comment -%} `t` already HTML-escapes its output; piping through `escape` again
+      double-encoded apostrophes, which then rendered literally as &#39;. {%- endcomment -%}
+  data-greeting="{{ 'chat.greeting' | t }}"
+  data-err-reply="{{ 'chat.error_reply' | t }}"
+  data-err-net="{{ 'chat.error_network' | t }}"
+  data-you="{{ 'chat.you' | t }}"
+  data-bot="{{ 'chat.name' | t }}">
+  <header class="chat-panel__head">
+    <p class="chat-panel__id">
+      <i class="chat-panel__status" aria-hidden="true"></i>
+      <span class="t-mono">{{ 'chat.name' | t }}</span>
+    </p>
+    <button class="chat-panel__close" type="button" data-chat-close aria-label="{{ 'chat.close' | t }}">
+      {% render 'icon', icon: 'x', size: 20 %}
+    </button>
+  </header>
+
+  {%- if settings.chat_embed != blank -%}
+    <div class="chat-panel__body">{{ settings.chat_embed }}</div>
+  {%- elsif settings.chat_api_base != blank -%}
+    <p class="chat-panel__tag">{{ 'chat.tagline' | t }}</p>
+    <div class="chat-log" data-chat-log role="log" aria-live="polite"
+         aria-label="{{ 'chat.log_label' | t }}"></div>
+    <form class="chat-form" data-chat-form>
+      <label class="visually-hidden" for="chat-input">{{ 'chat.input_placeholder' | t }}</label>
+      <input class="chat-form__input" id="chat-input" name="message" type="text" autocomplete="off"
+             placeholder="{{ 'chat.input_placeholder' | t }}" data-chat-input>
+      <button class="chat-form__send" type="submit" aria-label="{{ 'chat.send' | t }}">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+          <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+                stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="m21.854 2.147-10.94 10.939" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+    <p class="chat-panel__foot">{{ 'chat.followup' | t }}</p>
+  {%- else -%}
+    {%- comment -%} No endpoint configured yet: keep a route that actually reaches a person. {%- endcomment -%}
+    <div class="chat-panel__body">
+      <p class="t-body">{{ 'chat.intro' | t }}</p>
+      <p class="form-note">{{ 'chat.placeholder_notice' | t }}</p>
+      <a class="btn btn--block" href="mailto:{{ settings.contact_email }}">{{ 'chat.email_cta' | t }}</a>
+    </div>
+  {%- endif -%}
+</aside>
+
+<style>
+.chat-fab {
+  position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem);
+  z-index: var(--z-chat); display: inline-flex; align-items: center; gap: 0.65rem;
+  min-height: 54px; padding: 0.8rem 1.4rem 0.8rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-brand) 0%, var(--brick-deep) 100%);
+  color: #fff; isolation: isolate; overflow: hidden;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem;
+  box-shadow: 0 18px 44px -16px rgba(var(--brick-rgb), 0.65), 0 2px 6px rgba(18,26,20,0.18);
+  transform: translateY(18px); opacity: 0;
+  animation: fab-in 620ms var(--ease-enter) 900ms forwards;
+  transition: transform 300ms var(--ease-hover), box-shadow 300ms var(--ease-hover);
+}
+@keyframes fab-in { to { transform: none; opacity: 1; } }
+.chat-fab:hover, .chat-fab:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 56px -16px rgba(var(--brick-rgb), 0.78), 0 2px 6px rgba(18,26,20,0.2);
+}
+.chat-fab:active { transform: translateY(-1px) scale(0.985); }
+
+/* the weld arc, same primitive as the audience cards, riding the pill edge */
+.chat-fab::after {
+  content: ''; position: absolute; inset: 0; z-index: 2;
+  border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--arc-a),
+    transparent 0 60%, rgba(255,255,255,0.35) 74%, var(--color-heat) 84%, transparent 93%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: arc-orbit 5s linear infinite;
+}
+.chat-fab:hover::after { animation-duration: 2s; }
+
+/* a ring that breathes outward now and then, so the launcher is noticed
+   without an interrupting bounce */
+.chat-fab__halo {
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  border: 1px solid rgba(var(--brick-rgb), 0.55);
+  animation: fab-halo 6.5s var(--ease-enter) 2.2s infinite;
+}
+@keyframes fab-halo {
+  0%        { transform: scale(1);    opacity: 0.55; }
+  22%, 100% { transform: scale(1.42); opacity: 0; }
+}
+
+.chat-fab__icon { position: relative; display: grid; place-items: center; width: 22px; height: 22px; flex: none; }
+.chat-fab__bubble, .chat-fab__close {
+  grid-area: 1 / 1; transition: opacity 240ms var(--ease-hover), transform 320ms var(--ease-hover);
+}
+.chat-fab__close { opacity: 0; transform: rotate(-90deg) scale(0.7); }
+.chat-fab[aria-expanded="true"] .chat-fab__bubble { opacity: 0; transform: rotate(90deg) scale(0.7); }
+.chat-fab[aria-expanded="true"] .chat-fab__close { opacity: 1; transform: none; }
+
+/* typing cadence: reads as a person on the other end, which is the invitation */
+.chat-fab__dot { animation: fab-type 1.5s var(--ease-hover) infinite; animation-delay: calc(var(--d) * 180ms); }
+@keyframes fab-type {
+  0%, 60%, 100% { opacity: 0.45; transform: translateY(0); }
+  30%           { opacity: 1;    transform: translateY(-2px); }
+}
+.chat-fab__dot { transform-box: fill-box; transform-origin: center; }
+.chat-fab[aria-expanded="true"] .chat-fab__dot { animation: none; }
+
+.chat-fab__label { position: relative; z-index: 1; }
+
+@media (max-width: 599px) {
+  .chat-fab__label { display: none; }
+  .chat-fab { padding: 0.85rem; min-height: 52px; }
+}
+.chat-panel {
+  position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(4.75rem, 3vw + 3.5rem, 6rem);
+  z-index: var(--z-chat); width: min(380px, calc(100vw - 2rem));
+  /* The panel is anchored to the bottom and grows upward, so on a short
+     phone its header (and its close button) ran off the top of the screen.
+     Cap it to the space actually available and let the transcript take up
+     the slack. */
+  display: flex; flex-direction: column;
+  max-height: calc(100svh - clamp(5.75rem, 3vw + 4.5rem, 7rem));
+  background: var(--color-surface-raised); border: 1px solid var(--color-border);
+  box-shadow: 0 40px 90px -36px rgba(18,26,20,0.4);
+  opacity: 0; transform: translateY(14px) scale(0.98);
+  transition: opacity 260ms var(--ease-enter), transform 260ms var(--ease-enter);
+}
+.chat-panel[hidden] { display: none; }
+.chat-panel.is-open { opacity: 1; transform: none; }
+.chat-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--color-border); }
+.chat-panel__id { display: inline-flex; align-items: center; gap: 0.55rem; }
+.chat-panel__status {
+  width: 7px; height: 7px; border-radius: var(--radius-pill); flex: none;
+  background: var(--forest-mid, #2E6E3E);
+  box-shadow: 0 0 0 3px color-mix(in srgb, #2E6E3E 18%, transparent);
+  animation: hero-pip 2.6s var(--ease-hover) infinite;
+}
+.chat-panel__close { width: 36px; height: 36px; display: grid; place-content: center; color: var(--color-ink-muted); border-radius: var(--radius-pill); }
+.chat-panel__close:hover { color: var(--color-brand); background: var(--color-surface-sunk); }
+.chat-panel__body { padding: 1.25rem; display: grid; gap: 1rem; }
+.chat-panel__tag { padding: 0.85rem 1.25rem 0; color: var(--color-ink-muted); font-size: 0.875rem; }
+.chat-panel__foot {
+  padding: 0 1.25rem 1rem; color: var(--color-ink-faint);
+  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* ---- transcript ---- */
+.chat-log {
+  display: grid; gap: 0.6rem; align-content: start;
+  padding: 1rem 1.25rem; margin: 0.35rem 0 0;
+  flex: 1 1 auto; min-height: 5rem; max-height: min(46vh, 340px);
+  overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.chat-panel__head, .chat-panel__tag, .chat-form, .chat-panel__foot { flex: none; }
+.chat-msg {
+  max-width: 86%; padding: 0.6rem 0.85rem; border-radius: 14px;
+  font-size: 0.9062rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+  animation: chat-in 340ms var(--ease-enter) both;
+}
+@keyframes chat-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+.chat-msg--bot {
+  justify-self: start; border-bottom-left-radius: 5px;
+  background: var(--color-surface-sunk); color: var(--color-ink);
+  border: 1px solid var(--color-border);
+}
+.chat-msg--you {
+  justify-self: end; border-bottom-right-radius: 5px;
+  background: var(--color-brand); color: var(--color-on-brand);
+}
+.chat-typing { justify-self: start; display: inline-flex; gap: 4px; padding: 0.75rem 0.9rem;
+  border-radius: 14px; border-bottom-left-radius: 5px;
+  background: var(--color-surface-sunk); border: 1px solid var(--color-border); }
+.chat-typing i {
+  width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--color-ink-faint);
+  animation: fab-type 1.4s var(--ease-hover) infinite; animation-delay: calc(var(--d) * 170ms);
+}
+
+/* ---- composer ---- */
+.chat-form {
+  display: flex; gap: 0.5rem; align-items: center;
+  padding: 0.75rem 1.25rem; border-top: 1px solid var(--color-border);
+}
+.chat-form__input {
+  flex: 1 1 auto; min-width: 0; min-height: 42px; padding: 0.55rem 0.9rem;
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: 0.9062rem;
+}
+.chat-form__input:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 1px; border-color: var(--color-brand); }
+.chat-form__send {
+  width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+  border-radius: var(--radius-pill); background: var(--color-brand); color: var(--color-on-brand);
+  transition: transform var(--dur-hover) var(--ease-hover), background-color var(--dur-hover) var(--ease-hover);
+}
+.chat-form__send:hover { background: var(--brick-deep); transform: scale(1.06); }
+.chat-form__send:disabled { opacity: 0.45; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel { transition: none; }
+  .chat-fab { transition: none; transform: none; opacity: 1; animation: none; }
+  .chat-fab::after, .chat-fab__halo, .chat-fab__dot { animation: none; }
+  .chat-fab__halo { opacity: 0; }
+  .chat-msg { animation: none; }
+  .chat-panel__status, .chat-typing i { animation: none; }
+  .chat-form__send { transition: none; }
+}
+</style>
+
+<script>
+(function () {
+  var panel = document.querySelector('[data-chat-panel]');
+  if (!panel) return;
+  var opens = document.querySelectorAll('[data-chat-open]');
+  var closer = panel.querySelector('[data-chat-close]');
+  var lastFocus = null;
+  function set(open) {
+    opens.forEach(function (b) { if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(open)); });
+    if (open) {
+      lastFocus = document.activeElement;
+      panel.hidden = false;
+      requestAnimationFrame(function () { panel.classList.add('is-open'); });
+      (closer || panel).focus({ preventScroll: true });
+    } else {
+      panel.classList.remove('is-open');
+      setTimeout(function () { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 260);
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+  }
+  opens.forEach(function (b) { b.addEventListener('click', function () { set(panel.hidden); }); });
+  if (closer) closer.addEventListener('click', function () { set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) set(false); });
+
+  /* ---------------------------------------------------------------------
+     The assistant from berecruited.ca. A Shopify theme has no server, so the
+     conversation is driven straight against the existing Next.js routes:
+       GET  {base}/api/chatbot-config -> { greeting }
+       POST {base}/api/chat           -> { reply, captured }
+     That host has to allow this store's origin via CORS.
+  --------------------------------------------------------------------- */
+  var log  = panel.querySelector('[data-chat-log]');
+  var form = panel.querySelector('[data-chat-form]');
+  if (!log || !form) return;
+
+  var input    = panel.querySelector('[data-chat-input]');
+  var send     = form.querySelector('[type="submit"]');
+  var base     = (panel.dataset.api || '').replace(/\/+$/, '');
+  var messages = [];
+  var captured = false;
+  var busy     = false;
+  var started  = false;
+
+  function bubble(role, text) {
+    var el = document.createElement('p');
+    el.className = 'chat-msg chat-msg--' + (role === 'user' ? 'you' : 'bot');
+    // textContent, never innerHTML: the reply is remote text, not markup.
+    el.textContent = text;
+    var who = document.createElement('span');
+    who.className = 'visually-hidden';
+    who.textContent = (role === 'user' ? panel.dataset.you : panel.dataset.bot) + ': ';
+    el.prepend(who);
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  function typing(on) {
+    var t = log.querySelector('.chat-typing');
+    if (!on) { if (t) t.remove(); return; }
+    if (t) return;
+    t = document.createElement('div');
+    t.className = 'chat-typing';
+    t.setAttribute('aria-label', {{ 'chat.typing' | t | json }});
+    t.innerHTML = '<i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i>';
+    log.appendChild(t);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function lock(on) {
+    busy = on;
+    if (send) send.disabled = on;
+    typing(on);
+  }
+
+  function greet() {
+    if (started) return;
+    started = true;
+    var fallback = panel.dataset.greeting;
+    fetch(base + '/api/chatbot-config', { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { bubble('assistant', (d && d.greeting) || fallback); })
+      .catch(function () { bubble('assistant', fallback); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = (input.value || '').trim();
+    if (!text || busy) return;
+
+    bubble('user', text);
+    messages.push({ role: 'user', content: text });
+    input.value = '';
+    lock(true);
+
+    fetch(base + '/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: messages, alreadyCaptured: captured })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var reply = (d && d.reply) || panel.dataset.errReply;
+        if (d && d.captured) captured = true;
+        lock(false);
+        bubble('assistant', reply);
+        messages.push({ role: 'assistant', content: reply });
+      })
+      .catch(function () {
+        lock(false);
+        bubble('assistant', panel.dataset.errNet);
+      });
+  });
+
+  // greet on the first open, not on page load, so no request is spent on
+  // visitors who never open the panel
+  opens.forEach(function (b) { b.addEventListener('click', function () { if (!panel.hidden) greet(); }); });
+})();
+</script>
+{%- endif -%}

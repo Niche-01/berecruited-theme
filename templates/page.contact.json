@@ -1,0 +1,250 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-page",
+      "settings": {
+        "kicker": "Contact",
+        "title": "We answer fast.",
+        "lead": "Chat is the quickest route and goes straight to a person. Email gets a reply within one business day.",
+        "cta_label": "Chat with us",
+        "cta_url": "#chat"
+      }
+    },
+    "channels": {
+      "type": "contact-channels",
+      "settings": {
+        "title": "How to reach us",
+        "anchor": "channels"
+      },
+      "blocks": {
+        "c1": {
+          "type": "channel",
+          "settings": {
+            "icon": "chat-circle-dots",
+            "title": "Chat",
+            "body": "The fastest route. It routes directly to our staff, not to a bot queue.",
+            "cta_label": "Open the chat",
+            "chat": true
+          }
+        },
+        "c2": {
+          "type": "channel",
+          "settings": {
+            "icon": "envelope-simple",
+            "title": "Email",
+            "body": "hello@berecruited.ca. We reply within one business day.",
+            "cta_label": "hello@berecruited.ca",
+            "cta_url": "mailto:hello@berecruited.ca"
+          }
+        },
+        "c3": {
+          "type": "channel",
+          "settings": {
+            "icon": "map-pin",
+            "title": "Edmonton",
+            "body": "Edmonton, Alberta. Part of Bridge Employment Services. Meetings on site or by video."
+          }
+        },
+        "c4": {
+          "type": "channel",
+          "settings": {
+            "icon": "clock",
+            "title": "When we're live",
+            "body": "Monday to Friday, 7:00am to 6:00pm MT. Saturday and Sunday, chat anytime and we reply the next business day."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "where": {
+      "type": "checklist",
+      "settings": {
+        "kicker": "Where we place",
+        "title": "Across Alberta, from Edmonton out.",
+        "lead": "If your site is not on this list, ask. These are simply the places we work most often."
+      },
+      "blocks": {
+        "w1": {
+          "type": "item",
+          "settings": {
+            "title": "Edmonton"
+          }
+        },
+        "w2": {
+          "type": "item",
+          "settings": {
+            "title": "Industrial Heartland"
+          }
+        },
+        "w3": {
+          "type": "item",
+          "settings": {
+            "title": "Strathcona County"
+          }
+        },
+        "w5": {
+          "type": "item",
+          "settings": {
+            "title": "Fort Saskatchewan"
+          }
+        },
+        "w6": {
+          "type": "item",
+          "settings": {
+            "title": "Sherwood Park"
+          }
+        },
+        "w7": {
+          "type": "item",
+          "settings": {
+            "title": "Cold Lake"
+          }
+        },
+        "w8": {
+          "type": "item",
+          "settings": {
+            "title": "Grande Prairie"
+          }
+        },
+        "w9": {
+          "type": "item",
+          "settings": {
+            "title": "Lloydminster"
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w5",
+        "w6",
+        "w7",
+        "w8",
+        "w9"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "title": "Which side of the job are you on?",
+        "body": "Contractors start a brief. Tradespeople register. Both take a couple of minutes."
+      },
+      "blocks": {
+        "b1": {
+          "type": "cta",
+          "settings": {
+            "label": "Start a brief",
+            "url": "/pages/for-contractors#intake",
+            "style": "solid"
+          }
+        },
+        "b2": {
+          "type": "cta",
+          "settings": {
+            "label": "Register · Free",
+            "url": "/pages/for-tradespeople#register",
+            "style": "ghost"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    },
+    "enquiry": {
+      "type": "intake-form",
+      "settings": {
+        "anchor": "enquiry",
+        "kicker": "Prefer to write it down?",
+        "title": "Send us a message",
+        "body": "Chat and email are faster, but if it is easier to set it out in writing, use this. A person reads every one and replies within one business day.",
+        "note": "We never share your details with anyone outside Be Recruited and Bridge Employment Services.",
+        "submit_label": "Send message",
+        "show_resume": false
+      },
+      "blocks": {
+        "f1": {
+          "type": "field",
+          "settings": {
+            "key": "name",
+            "label": "Your name",
+            "type": "text",
+            "required": true,
+            "autocomplete": "name"
+          }
+        },
+        "f2": {
+          "type": "field",
+          "settings": {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "autocomplete": "email"
+          }
+        },
+        "f3": {
+          "type": "field",
+          "settings": {
+            "key": "phone",
+            "label": "Phone number",
+            "type": "tel",
+            "autocomplete": "tel",
+            "inputmode": "tel"
+          }
+        },
+        "f4": {
+          "type": "field",
+          "settings": {
+            "key": "company",
+            "label": "Company",
+            "type": "text",
+            "autocomplete": "organization",
+            "help": "Optional. Leave blank if you are a tradesperson."
+          }
+        },
+        "f5": {
+          "type": "field",
+          "settings": {
+            "key": "enquiry_about",
+            "label": "What is this about?",
+            "options": "I need workers,I am looking for work,A current job posting,Something else",
+            "required": true
+          }
+        },
+        "f6": {
+          "type": "field",
+          "settings": {
+            "key": "anything_else_long",
+            "label": "Anything else we should know",
+            "rows": "5",
+            "wide": true
+          }
+        }
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "channels",
+    "enquiry",
+    "where",
+    "cta"
+  ]
+}

@@ -1,0 +1,234 @@
+{%- comment -%}
+  Job source: Shopify metaobjects when a store is connected, otherwise the
+  section's own blocks. Lets the board be reviewed before any store exists;
+  see STORE-SETUP.md for the switchover.
+{%- endcomment -%}
+{%- liquid
+  assign jobs = shop.metaobjects.job.values
+  assign use_meta = true
+  if jobs == blank or jobs.size == 0
+    assign use_meta = false
+  endif
+-%}
+<section class="jl section" aria-labelledby="jl-title">
+  <div class="wrap">
+    <header class="jl__head" data-reveal="up">
+      <h2 class="t-h2" id="jl-title">{{ section.settings.title }}</h2>
+      <p class="t-lead">{{ section.settings.lead }}</p>
+    </header>
+
+    <form class="jl__controls" role="search" data-jobs-filter onsubmit="return false">
+      <div class="field jl__search">
+        <label for="jl-q">{{ 'jobs.search_label' | t }}</label>
+        <span class="jl__search-box">
+          <span class="jl__search-icon" aria-hidden="true">{% render 'icon', icon: 'magnifying-glass', size: 17 %}</span>
+          <input id="jl-q" type="search" data-filter="q" placeholder="{{ 'jobs.search_placeholder' | t }}" autocomplete="off">
+        </span>
+      </div>
+      <div class="field">
+        <label for="jl-cat">{{ 'jobs.filter_category' | t }}</label>
+        <select id="jl-cat" data-filter="category"><option value="">{{ 'jobs.all' | t }}</option></select>
+      </div>
+      <div class="field">
+        <label for="jl-loc">{{ 'jobs.filter_location' | t }}</label>
+        <select id="jl-loc" data-filter="location"><option value="">{{ 'jobs.all' | t }}</option></select>
+      </div>
+      <p class="jl__count t-mono" data-jobs-count aria-live="polite"
+         data-count-chip
+         data-one="{{ 'jobs.count_one' | t }}"
+         data-other="{{ 'jobs.count_other' | t: count: '#' }}"></p>
+    </form>
+
+    <ul class="jl__grid" data-jobs-grid>
+      {%- if use_meta -%}
+        {%- for job in jobs -%}
+          {% render 'job-card', job: job %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for b in section.blocks -%}
+          {% render 'job-card', job: b.settings, attrs: b.shopify_attributes %}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    <p class="jl__empty" data-jobs-empty hidden>
+      <strong class="t-h4">{{ 'jobs.empty_title' | t }}</strong>
+      <span class="t-body">{{ 'jobs.empty_body' | t }}</span>
+      <button class="btn btn--ghost" type="button" data-jobs-clear>{{ 'jobs.clear' | t }}</button>
+    </p>
+  </div>
+</section>
+
+{% stylesheet %}
+.jl__head { max-width: 54ch; margin-bottom: clamp(2rem, 4vw, 3rem); display: grid; gap: 1rem; }
+.jl__controls {
+  display: grid; gap: 1rem; align-items: end;
+  padding-bottom: clamp(1.5rem, 3vw, 2rem); margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--color-border);
+}
+@media (min-width: 760px) { .jl__controls { grid-template-columns: 2fr 1fr 1fr auto; } }
+.jl__count { white-space: nowrap; padding-bottom: 0.9rem; }
+/* separated cards, not a hairline mosaic: each posting is its own object */
+.jl__grid { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+@media (min-width: 760px) { .jl__grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1200px) { .jl__grid { grid-template-columns: repeat(3, 1fr); } }
+.jl__empty { display: grid; gap: 0.75rem; justify-items: start; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.jl__empty[hidden] { display: none; }
+
+/* ---- search + count ---- */
+.jl__search-box { position: relative; display: block; }
+.jl__search-icon {
+  position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%);
+  display: inline-flex; color: var(--color-ink-faint); pointer-events: none;
+  transition: color var(--dur-hover) var(--ease-hover), transform var(--dur-hover) var(--ease-hover);
+}
+.jl__search-box input { padding-left: 2.6rem; border-radius: var(--radius-pill); }
+.jl__search-box:focus-within .jl__search-icon { color: var(--color-brand); transform: translateY(-50%) scale(1.1); }
+.jl__controls select { border-radius: var(--radius-pill); }
+.jl__count {
+  white-space: nowrap; margin-bottom: 0.55rem; justify-self: start;
+  padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  color: var(--color-brand);
+}
+.jl__count.is-pop { animation: jl-pop 420ms var(--ease-enter); }
+@keyframes jl-pop { 0% { transform: scale(0.88); } 55% { transform: scale(1.06); } 100% { transform: none; } }
+
+/* ---- card ---- */
+.jc {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  position: relative; isolation: isolate;
+}
+/* cards re-enter staggered whenever the filter result set changes */
+.jc--in { animation: jc-in 460ms var(--ease-enter) both; animation-delay: calc(var(--jc-i, 0) * 55ms); }
+@keyframes jc-in { from { opacity: 0; transform: translateY(16px) scale(0.985); } }
+.jc[hidden] { display: none; }
+
+.jc__link {
+  display: grid; gap: 0.75rem; align-content: start; height: 100%;
+  padding: clamp(1.5rem, 2.5vw, 2rem); position: relative; overflow: hidden;
+  border-radius: inherit;
+  transition: background-color var(--dur-hover) var(--ease-hover), transform var(--dur-hover) var(--ease-hover);
+}
+.jc:hover { box-shadow: 0 24px 50px -30px rgba(18, 26, 20, 0.45); }
+.jc__link:hover { transform: translateY(-5px); }
+/* the arc light crosses the card once on hover */
+.jc__sweep {
+  position: absolute; inset: -40% -60%; pointer-events: none; z-index: -1;
+  background: linear-gradient(104deg, transparent 40%, rgba(var(--brick-rgb), 0.10) 49%,
+              rgba(184,149,42,0.16) 51%, transparent 60%);
+  transform: translate3d(-105%, 0, 0); opacity: 0;
+}
+.jc__link:hover .jc__sweep { opacity: 1; animation: plate-sweep 1.5s var(--ease-hover) 1; }
+.jc__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.jc__title { transition: color var(--dur-hover) var(--ease-hover); }
+.jc__link:hover .jc__title { color: var(--color-brand); }
+.jc__meta { display: grid; gap: 0.35rem; margin-top: 0.25rem; }
+.jc__meta div {
+  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.5rem; font-size: 0.875rem;
+  padding-left: 0; border-left: 2px solid transparent;
+  transition: padding-left 420ms var(--ease-hover), border-color 420ms var(--ease-hover);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+.jc__link:hover .jc__meta div { padding-left: 0.6rem; border-left-color: color-mix(in srgb, var(--color-brand) 35%, transparent); }
+.jc__meta dt { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint); padding-top: 0.22rem; }
+.jc__meta dd { color: var(--color-ink); overflow-wrap: anywhere; }
+/* below ~400px a 7.5rem label column leaves too little for values like
+   "$60,000-$70,000 plus commission", so stack label over value. */
+@media (max-width: 399px) {
+  .jc__meta div { grid-template-columns: 1fr; gap: 0.1rem; }
+  .jc__meta dt { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jc--in { animation: none; }
+  .jc__sweep { display: none; }
+  .jc__meta div { transition: none; }
+  .jl__count.is-pop { animation: none; }
+}
+.jc__go { margin-top: 0.5rem; color: var(--color-brand); font-size: 0.875rem; }
+.jc__link:hover .jc__go .arrow { transform: translateX(5px); }
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  var root = document.querySelector('[data-jobs-grid]');
+  if (!root) return;
+  var form = document.querySelector('[data-jobs-filter]');
+  var countEl = document.querySelector('[data-jobs-count]');
+  var emptyEl = document.querySelector('[data-jobs-empty]');
+  var cards = Array.prototype.slice.call(root.children);
+  var tpl = { one: countEl.dataset.one, other: countEl.dataset.other };
+
+  function fill(sel, key) {
+    var seen = [];
+    cards.forEach(function (c) {
+      var v = c.dataset[key];
+      if (v && seen.indexOf(v) === -1) seen.push(v);
+    });
+    seen.sort().forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+  }
+  var selCat = form.querySelector('[data-filter="category"]');
+  var selLoc = form.querySelector('[data-filter="location"]');
+  fill(selCat, 'category');
+  fill(selLoc, 'location');
+
+  function apply() {
+    var q = (form.querySelector('[data-filter="q"]').value || '').toLowerCase().trim();
+    var cat = selCat.value, loc = selLoc.value, shown = 0;
+    cards.forEach(function (c) {
+      var ok = (!cat || c.dataset.category === cat) &&
+               (!loc || c.dataset.location === loc) &&
+               (!q || c.dataset.search.indexOf(q) !== -1);
+      // FLIP-lite: hidden cards collapse, visible ones re-enter staggered
+      c.hidden = !ok;
+      c.classList.remove('jc--in');
+      if (ok) { c.style.setProperty('--jc-i', shown); shown++; }
+    });
+    // one reflow for the whole grid, then re-arm every visible card at once
+    void root.offsetWidth;
+    cards.forEach(function (c) { if (!c.hidden) c.classList.add('jc--in'); });
+
+    var next = shown === 1 ? tpl.one : (tpl.other || '').replace('#', shown);
+    if (countEl.textContent !== next) {
+      countEl.textContent = next;
+      countEl.classList.remove('is-pop');
+      void countEl.offsetWidth;
+      countEl.classList.add('is-pop');
+    }
+    emptyEl.hidden = shown !== 0;
+  }
+  form.addEventListener('input', apply);
+  form.addEventListener('change', apply);
+  var clear = document.querySelector('[data-jobs-clear]');
+  if (clear) clear.addEventListener('click', function () { form.reset(); apply(); });
+  apply();
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Jobs list",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Open trades jobs" },
+    { "type": "textarea", "id": "lead", "label": "Lead" }
+  ],
+  "blocks": [ { "type": "job", "name": "Job (local fallback)", "settings": [
+    { "type": "text", "id": "handle", "label": "Handle" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "category", "label": "Category" },
+    { "type": "text", "id": "location", "label": "Location" },
+    { "type": "text", "id": "employment_type", "label": "Employment type", "default": "Full Time" },
+    { "type": "text", "id": "pay", "label": "Pay" },
+    { "type": "text", "id": "openings", "label": "Openings" },
+    { "type": "checkbox", "id": "is_urgent", "label": "Urgent", "default": false },
+    { "type": "text", "id": "ticket_level", "label": "Ticket / level" },
+    { "type": "richtext", "id": "description", "label": "Description" } ]} ],
+  "presets": [{ "name": "Jobs list" }]
+}
+{% endschema %}

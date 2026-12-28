@@ -1,0 +1,380 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-home",
+      "settings": {
+        "image_url": "img-hero-electrician"
+      }
+    },
+    "credentials": {
+      "type": "credentials-marquee",
+      "settings": {}
+    },
+    "audience": {
+      "type": "audience-split",
+      "settings": {},
+      "blocks": {
+        "contractors": {
+          "type": "audience",
+          "settings": {
+            "kicker": "For employers",
+            "title": "Edmonton GCs, builders and trade contractors.",
+            "body": "Residential, renovation, commercial and some industrial crews. We confirm apprenticeship level, Red Seal status and current safety tickets before a worker is put forward.",
+            "cta": "See how we verify",
+            "url": "/pages/for-contractors",
+            "image_alt": "Site supervisor reviewing drawings in a module yard outside Edmonton",
+            "image_url": "img-hero-supervisor-mod-yard"
+          }
+        },
+        "tradespeople": {
+          "type": "audience",
+          "settings": {
+            "kicker": "For tradespeople",
+            "title": "Apprentices, Red Seal journeypersons, newcomers to Alberta.",
+            "body": "Including Indigenous tradespeople and apprentices through Trade Winds to Success. Your trade is your credential. We place on skill.",
+            "cta": "Register for work",
+            "url": "/pages/for-tradespeople",
+            "image_alt": "Journeyman pipefitter measuring a spool in a fabrication shop",
+            "image_url": "img-hero-pipefitter-working"
+          }
+        }
+      },
+      "block_order": [
+        "contractors",
+        "tradespeople"
+      ]
+    },
+    "process": {
+      "type": "process-steps",
+      "settings": {
+        "title": "How a placement actually runs.",
+        "lead": "No portal and no automated matching. One recruiter, one reply.",
+        "label_a": "If you need workers",
+        "label_b": "If you need work"
+      },
+      "blocks": {
+        "c1": {
+          "type": "step",
+          "settings": {
+            "group": "contractors",
+            "icon": "phone",
+            "title": "Tell us the trade",
+            "body": "Trade, ticket level and start date. A phone call is enough."
+          }
+        },
+        "c2": {
+          "type": "step",
+          "settings": {
+            "group": "contractors",
+            "icon": "shield-check",
+            "title": "We verify",
+            "body": "Apprenticeship level, Red Seal, safety tickets and supervisor references, checked before anyone is put forward."
+          }
+        },
+        "c3": {
+          "type": "step",
+          "settings": {
+            "group": "contractors",
+            "icon": "hard-hat",
+            "title": "Crew arrives ready",
+            "body": "Candidates turn up jobsite-ready with current tickets. No work days lost to expired paperwork."
+          }
+        },
+        "t1": {
+          "type": "step",
+          "settings": {
+            "group": "tradespeople",
+            "icon": "identification-badge",
+            "title": "Register your trade",
+            "body": "Trade, level and availability. Registration is free."
+          }
+        },
+        "t2": {
+          "type": "step",
+          "settings": {
+            "group": "tradespeople",
+            "icon": "handshake",
+            "title": "Get matched",
+            "body": "We match on skill and site fit, not on a keyword scan of your resume."
+          }
+        },
+        "t3": {
+          "type": "step",
+          "settings": {
+            "group": "tradespeople",
+            "icon": "calendar-check",
+            "title": "We follow up",
+            "body": "A check-in after your first day, then again at 30 and 90 days."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "trades": {
+      "type": "trades-grid",
+      "settings": {
+        "title": "Trades we cover.",
+        "lead": "Verified to Alberta standards. Rates reflect the current Alberta market.",
+        "cta_label": "All trades and rates",
+        "cta_url": "/pages/trades"
+      },
+      "blocks": {
+        "t1": {
+          "type": "trade",
+          "settings": {
+            "title": "Carpenter",
+            "rate": "$32-44/hr",
+            "icon": "hammer",
+            "url": "/pages/trades#carpenters"
+          }
+        },
+        "t2": {
+          "type": "trade",
+          "settings": {
+            "title": "Plumber",
+            "rate": "$34-48/hr",
+            "icon": "drop",
+            "url": "/pages/trades#plumbers"
+          }
+        },
+        "t3": {
+          "type": "trade",
+          "settings": {
+            "title": "Electrician",
+            "rate": "$38.50-62/hr",
+            "icon": "lightning",
+            "url": "/pages/trades#electricians"
+          }
+        },
+        "t4": {
+          "type": "trade",
+          "settings": {
+            "title": "HVAC Technician",
+            "rate": "$34-46/hr",
+            "icon": "wind",
+            "url": "/pages/trades#hvac"
+          }
+        },
+        "t5": {
+          "type": "trade",
+          "settings": {
+            "title": "Heavy Equipment Operator",
+            "rate": "$35-52/hr",
+            "icon": "truck",
+            "url": "/pages/trades#operators"
+          }
+        },
+        "t6": {
+          "type": "trade",
+          "settings": {
+            "title": "Construction Labour",
+            "rate": "Varies by site",
+            "icon": "hard-hat",
+            "url": "/pages/trades#labour"
+          }
+        },
+        "t7": {
+          "type": "trade",
+          "settings": {
+            "title": "RNs and Nurses",
+            "rate": "Varies by role",
+            "icon": "first-aid-kit",
+            "url": "/pages/trades#nurses"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ]
+    },
+    "values": {
+      "type": "value-props",
+      "settings": {
+        "title": "Why contractors call back."
+      },
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Verification before placement",
+            "body": "Every safety cert, apprenticeship level and Red Seal is checked before a candidate is sent. Not after."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "icon": "wrench",
+            "title": "Trade-specific language",
+            "body": "We know what a B-pressure ticket is and why a 3rd year is not a journeyman. Conversations are short because they are accurate."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "icon": "calendar-check",
+            "title": "30 and 90 day check-ins",
+            "body": "We follow up with both sides after placement. Problems surface early, while they are still fixable."
+          }
+        },
+        "v4": {
+          "type": "value",
+          "settings": {
+            "icon": "map-pin",
+            "title": "Edmonton-based",
+            "body": "A local firm that knows Edmonton and the surrounding region, and who is hiring this quarter."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ]
+    },
+    "parallax": {
+      "type": "parallax-band",
+      "settings": {
+        "heading": "Verified crews for Alberta's job sites.",
+        "image_alt": "Edmonton skyline at dusk",
+        "depth": 0.3,
+        "cta_label": "Current openings",
+        "cta_url": "/pages/jobs",
+        "image_url": "img-bg-edmonton-skyline-dusk",
+        "kicker": "Where we place"
+      },
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Edmonton and region"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Sherwood Park"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "label": "Strathcona County and Fort Saskatchewan"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f4"
+      ]
+    },
+    "stats": {
+      "type": "stats-counter",
+      "settings": {
+        "title": "The numbers Cheryl tracks."
+      },
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "20",
+            "suffix": "+",
+            "label": "Years recruiting in Alberta"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "",
+            "label": "Tradesperson placement target"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "",
+            "suffix": "%",
+            "label": "Credentials verified before placement"
+          }
+        },
+        "s4": {
+          "type": "stat",
+          "settings": {
+            "value": "30 / 90",
+            "label": "Day follow-ups after placement"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "title": "Ready when you are.",
+        "body": "Register as a tradesperson, or tell us what your site needs. Either way, a person replies."
+      },
+      "blocks": {
+        "b1": {
+          "type": "cta",
+          "settings": {
+            "label": "Register · Free",
+            "url": "/pages/for-tradespeople#register",
+            "style": "solid"
+          }
+        },
+        "b2": {
+          "type": "cta",
+          "settings": {
+            "label": "I need workers",
+            "url": "/pages/for-contractors#intake",
+            "style": "ghost"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "credentials",
+    "audience",
+    "process",
+    "trades",
+    "values",
+    "parallax",
+    "stats",
+    "cta"
+  ]
+}

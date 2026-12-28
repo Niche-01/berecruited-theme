@@ -1,0 +1,35 @@
+{%- comment -%}
+  Legal pages. Copy is held verbatim in the template; this section only styles
+  it for readability.
+{%- endcomment -%}
+<section class="rt section">
+  <div class="wrap rt__wrap">
+    {%- for b in section.blocks -%}
+      <div class="rt__block" data-reveal="up" {{ b.shopify_attributes }}>
+        {%- if b.settings.heading != blank -%}<h2 class="t-h3">{{ b.settings.heading }}</h2>{%- endif -%}
+        <div class="prose">{{ b.settings.body }}</div>
+      </div>
+    {%- endfor -%}
+    {%- if section.settings.updated != blank -%}
+      <p class="form-note rt__updated">{{ section.settings.updated }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.rt__wrap { max-width: 820px; }
+.rt__block { display: grid; gap: 0.9rem; }
+.rt__block + .rt__block { margin-top: clamp(2rem, 4vw, 3rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--color-border); }
+.rt__updated { margin-top: clamp(2rem, 4vw, 3rem); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [ { "type": "text", "id": "updated", "label": "Last updated note" } ],
+  "blocks": [ { "type": "block", "name": "Block", "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "body", "label": "Body" } ]} ],
+  "presets": [{ "name": "Rich text" }]
+}
+{% endschema %}

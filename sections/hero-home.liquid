@@ -1,0 +1,186 @@
+<section class="hero" id="hero">
+  <div class="hero__scene" aria-hidden="true">
+    {%- liquid
+      assign hero_img = section.settings.image
+      if hero_img == blank
+        assign hero_img = section.settings.image_url
+      endif
+    -%}
+{%- if settings.hero_3d -%}
+      <canvas class="hero__canvas" data-hero-canvas
+        data-density="{{ settings.hero_particles | default: 80 }}"
+        data-three="{{ 'three.min.js' | asset_url }}"
+        data-scene="{{ 'hero-3d.js' | asset_url }}"></canvas>
+    {%- endif -%}
+    {%- if hero_img != blank -%}
+      <div class="hero__plate">
+        {% render 'responsive-image', image: hero_img, alt: '', class: 'hero__photo', sizes: '(min-width: 1000px) 48vw, 100vw', width: 1600, height: 1100, loading: 'eager', fetchpriority: 'high' %}
+        <span class="hero__plate-fade"></span>
+      </div>
+    {%- endif -%}
+    <div class="hero__scrim"></div>
+      </div>
+
+  {%- liquid
+    assign l1 = section.settings.line1
+    if l1 == blank
+      assign l1 = 'home.hero_h1_line1' | t
+    endif
+    assign l2 = section.settings.line2
+    if l2 == blank
+      assign l2 = 'home.hero_h1_line2' | t
+    endif
+    assign cta1 = 'home.hero_cta_primary' | t
+    assign cta2 = 'home.hero_cta_secondary' | t
+  -%}
+  {%- liquid
+    assign meta_l = section.settings.meta_left
+    if meta_l == blank
+      assign meta_l = settings.contact_city
+    endif
+    assign meta_r = section.settings.meta_right
+    if meta_r == blank
+      assign meta_r = 'footer.parent' | t
+    endif
+  -%}
+  <div class="wrap hero__meta">
+    <span class="t-mono hero__meta-l" aria-hidden="true"><i class="hero__pip"></i>{{ meta_l }}</span>
+    {%- comment -%} Brand brief: this line links back to Bridge. {%- endcomment -%}
+    {%- if settings.parent_company_url != blank -%}
+      <a class="t-mono hero__meta-r hero__meta-link" href="{{ settings.parent_company_url }}" target="_blank" rel="noopener">{{ meta_r }}</a>
+    {%- else -%}
+      <span class="t-mono hero__meta-r">{{ meta_r }}</span>
+    {%- endif -%}
+  </div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__copy" data-reveal="up">
+      <h1 class="hero__h1">
+        <span class="line-mask" style="--line-i:0"><span>{{ l1 }}</span></span>
+        <span class="line-mask" style="--line-i:1"><span class="t-hot">{{ l2 }}</span></span>
+      </h1>
+      <p class="t-lead hero__lead">{{ 'home.hero_lead' | t }}</p>
+      <div class="hero__ctas">
+        {% render 'button', label: cta1, url: '/pages/for-contractors', size: 'lg', magnetic: true, arrow: true %}
+        {% render 'button', label: cta2, url: '/pages/for-tradespeople', variant: 'ghost', size: 'lg', magnetic: true %}
+      </div>
+    </div>
+  </div>
+
+  <hr class="arc-rule hero__rule" aria-hidden="true">
+</section>
+
+{% stylesheet %}
+.hero {
+  /* Three rows: a meta bar under the header, the copy centred in whatever is
+     left, and the arc rule on the floor. Bottom-aligning the whole block left
+     a dead third at the top on tall viewports. */
+  position: relative; isolation: isolate;
+  min-height: min(100svh, 880px);
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding-top: 72px; overflow: hidden;
+  background: radial-gradient(120% 95% at 72% 8%, var(--paper-0) 0%, var(--color-surface) 58%);
+}
+.hero__scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+
+/* the photograph is a plate on the right, at full strength. Washing a photo
+   out behind text is what makes light layouts look cheap. */
+.hero__plate { position: absolute; inset: 0; }
+/* bias the crop upward so the subject keeps headroom under the nav instead
+   of being decapitated by the top edge */
+.hero__photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.hero__plate-fade {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--color-surface) 0%, rgba(247,248,245,0.97) 34%, rgba(247,248,245,0.55) 56%, rgba(247,248,245,0.08) 78%);
+}
+@media (min-width: 1000px) {
+  .hero__plate { left: auto; right: 0; width: 50%; }
+  .hero__plate-fade { background: linear-gradient(90deg, var(--color-surface) 0%, rgba(247,248,245,0.55) 22%, rgba(247,248,245,0) 54%); }
+}
+@media (max-width: 999px) {
+  /* on narrow screens the plate sits behind, knocked back so the copy holds */
+  .hero__plate-fade { background: linear-gradient(170deg, rgba(247,248,245,0.97) 38%, rgba(247,248,245,0.78) 70%, rgba(247,248,245,0.5)); }
+}
+
+.hero__scrim { position: absolute; inset: 0; pointer-events: none; }
+.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s var(--ease-enter); }
+.hero__canvas.is-live { opacity: 1; }
+
+.hero__meta {
+  /* both labels stay left, over paper: from the halfway mark the photo plate
+     begins and mono text on top of the subject is unreadable */
+  display: flex; align-items: center; justify-content: flex-start;
+  gap: clamp(0.9rem, 2.5vw, 2.25rem);
+  padding-block: clamp(0.9rem, 2vh, 1.4rem);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.6875rem;
+}
+.hero__meta-r { color: var(--color-ink-faint); position: relative; }
+.hero__meta-r::before {
+  content: ''; position: absolute; left: calc(clamp(0.9rem, 2.5vw, 2.25rem) / -2);
+  top: 50%; width: 1px; height: 11px; transform: translateY(-50%);
+  background: var(--color-border);
+}
+.hero__meta-l { display: inline-flex; align-items: center; gap: 0.55rem; }
+.hero__pip {
+  width: 6px; height: 6px; flex: none; background: var(--color-brand);
+  animation: hero-pip 2.6s var(--ease-hover) infinite;
+}
+.hero__meta-link { transition: color var(--dur-hover) var(--ease-hover); }
+.hero__meta-link:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 739px) { .hero__meta-r { display: none; } }
+
+.hero__inner { align-self: center; padding-block: clamp(2rem, 6vh, 4rem); }
+.hero__copy { max-width: min(100%, 60ch); }
+.hero__h1 { font-size: clamp(2.5rem, 1rem + 5.2vw, 5.75rem); letter-spacing: -0.045em; }
+.hero__lead { margin-top: clamp(1.25rem, 2vw, 1.75rem); max-width: 44ch; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: clamp(1.75rem, 3vw, 2.25rem); }
+.hero__rule { position: absolute; left: 0; right: 0; bottom: 0; }
+
+@media (min-width: 1000px) {
+  .hero__copy { max-width: 48ch; }
+}
+@media (max-width: 599px) {
+  .hero { min-height: 92svh; }
+  .hero__copy { max-width: none; }
+  .hero__ctas .btn { flex: 1 1 100%; justify-content: center; }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  // Three.js is large. Load it only once the hero is actually on screen and
+  // only after first paint, so it can never be on the LCP path.
+  var canvas = document.querySelector('[data-hero-canvas]');
+  if (!canvas || window.__heroLoading) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  window.__heroLoading = true;
+
+  function add(src, cb) {
+    var s = document.createElement('script');
+    s.src = src; s.async = true; s.onload = cb;
+    document.head.appendChild(s);
+  }
+  function go() {
+    add(canvas.dataset.three, function () { add(canvas.dataset.scene, function () {}); });
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 2200 });
+  else setTimeout(go, 900);
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Hero (home)",
+  "settings": [
+    { "type": "text", "id": "meta_left", "label": "Meta bar, left (defaults to the contact city)" },
+    { "type": "text", "id": "meta_right", "label": "Meta bar, right (defaults to the parent-company line)" },
+    { "type": "text", "id": "line1", "label": "Headline, line 1" },
+    { "type": "text", "id": "line2", "label": "Headline, line 2 (accented)" },
+    { "type": "image_picker", "id": "image", "label": "Background photograph" },
+    { "type": "text", "id": "image_url", "label": "Theme asset name or URL (used when no image is picked)" }
+  ],
+  "presets": [{ "name": "Hero (home)" }]
+}
+{% endschema %}

@@ -1,0 +1,76 @@
+<section class="tg section" aria-labelledby="tg-title">
+  <div class="wrap">
+    <header class="tg__head" data-reveal="up">
+      <h2 class="t-h2" id="tg-title">{{ section.settings.title }}</h2>
+      {%- if section.settings.lead != blank %}<p class="t-lead">{{ section.settings.lead }}</p>{% endif -%}
+    </header>
+
+    <ul class="tg__grid">
+      {%- for b in section.blocks -%}
+        <li class="tg__cell hov" data-reveal="up" data-reveal-delay="{{ forloop.index0 | times: 55 }}" style="--i: {{ forloop.index0 }}" {{ b.shopify_attributes }}>
+          <a class="tg__card panel panel--hover arc-border" href="{{ b.settings.url }}">
+            <span class="tg__icon icon-badge">{% render 'icon', icon: b.settings.icon, size: 22 %}</span>
+            <h3 class="t-h4">{{ b.settings.title }}</h3>
+            {%- if b.settings.rate != blank %}<span class="tg__rate t-num">{{ b.settings.rate }}</span>{% endif -%}
+            <span class="tg__sweep" aria-hidden="true"></span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="tg__foot" data-reveal="up">
+        {% render 'button', label: section.settings.cta_label, url: section.settings.cta_url, variant: 'ghost', arrow: true, magnetic: true %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.tg__head { max-width: 46ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1rem; }
+.tg__grid { display: grid; gap: clamp(0.75rem, 1.5vw, 1.15rem); }
+@media (min-width: 560px) { .tg__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .tg__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1280px) { .tg__grid { grid-template-columns: repeat(5, 1fr); } }
+.tg__cell { display: grid; }
+.tg__card {
+  position: relative; display: grid; gap: 0.65rem; align-content: start;
+  padding: clamp(1.35rem, 2.2vw, 1.75rem); min-height: 176px; overflow: hidden;
+  border-radius: var(--radius-card);
+  transition: background-color var(--dur-hover) var(--ease-hover), transform var(--dur-hover) var(--ease-hover);
+}
+.tg__card:hover { background: var(--color-surface-raised); transform: translateY(-5px); }
+.tg__icon { margin-bottom: 0.15rem; }
+/* the rate slides up from under the title as the tile lifts */
+.tg__rate { transition: transform var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover); }
+.tg__card:hover .tg__rate { transform: translateX(3px); color: var(--color-brand); }
+.tg__rate { font-size: 0.8125rem; color: var(--color-ink-faint); }
+.tg__sweep {
+  position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(135deg, rgba(var(--brick-rgb), 0.07), transparent 52%);
+  opacity: 0; transition: opacity var(--dur-hover) var(--ease-hover);
+}
+.tg__card:hover .tg__sweep { opacity: 1; }
+.tg__foot { margin-top: clamp(2rem, 4vw, 3rem); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trades grid",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Trades we cover." },
+    { "type": "textarea", "id": "lead", "label": "Lead" },
+    { "type": "text", "id": "cta_label", "label": "CTA label" },
+    { "type": "url", "id": "cta_url", "label": "CTA link" }
+  ],
+  "blocks": [
+    { "type": "trade", "name": "Trade", "settings": [
+      { "type": "text", "id": "title", "label": "Trade" },
+      { "type": "text", "id": "rate", "label": "Rate" },
+      { "type": "text", "id": "icon", "label": "Icon key", "default": "wrench" },
+      { "type": "url", "id": "url", "label": "Link" }
+    ]}
+  ],
+  "presets": [{ "name": "Trades grid" }]
+}
+{% endschema %}
