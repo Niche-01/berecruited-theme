@@ -1,7 +1,6 @@
 {%- comment -%}
-  Stat figures come from theme settings and are intentionally blank until the
-  client supplies verifiable numbers. A blank stat renders as "pending", never
-  as a zero. The live site leaks zeros to visitors; this will not.
+  Stat figures come from the block settings. A blank stat renders as
+  "pending", never as a zero.
 {%- endcomment -%}
 <section class="st section" aria-labelledby="st-title">
   <div class="wrap">
@@ -21,7 +20,6 @@
             </dt>
             <dd class="st__label">{{ b.settings.label }}</dd>
             <dd class="st__pending t-mono">{{ 'stats.pending' | t }}</dd>
-            <!-- TODO client input: {{ b.settings.label }} -->
           {%- else -%}
             <dt class="st__value counter">
               {%- if digits contains '/' or digits == blank -%}

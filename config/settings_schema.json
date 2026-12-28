@@ -45,16 +45,16 @@
   {
     "name": "Headline statistics",
     "settings": [
-      { "type": "paragraph", "content": "TODO - CLIENT INPUT REQUIRED. The live site renders these as zeros. Leave blank until Cheryl supplies verifiable figures; blank stats are hidden rather than shown as 0." },
-      { "type": "text", "id": "stat_shortfall", "label": "TODO: BuildForce Canada worker shortfall through 2030" },
+      { "type": "paragraph", "content": "Enter verified figures only. A blank figure is never shown as 0." },
+      { "type": "text", "id": "stat_shortfall", "label": "BuildForce Canada worker shortfall through 2030" },
       { "type": "text", "id": "stat_shortfall_label", "label": "Shortfall label", "default": "Alberta worker shortfall through 2030" },
-      { "type": "text", "id": "stat_projects", "label": "TODO: Value of Alberta resource projects in progress" },
+      { "type": "text", "id": "stat_projects", "label": "Value of Alberta resource projects in progress" },
       { "type": "text", "id": "stat_projects_label", "label": "Projects label", "default": "In Alberta resource projects underway" },
       { "type": "text", "id": "stat_years", "label": "Years of recruiting experience", "default": "20" },
       { "type": "text", "id": "stat_years_label", "label": "Years label", "default": "Years recruiting in Alberta" },
-      { "type": "text", "id": "stat_verified", "label": "TODO: Percent of credentials verified before placement" },
+      { "type": "text", "id": "stat_verified", "label": "Percent of credentials verified before placement" },
       { "type": "text", "id": "stat_verified_label", "label": "Verified label", "default": "Credentials verified before placement" },
-      { "type": "text", "id": "stat_target", "label": "TODO: Tradesperson placement target" },
+      { "type": "text", "id": "stat_target", "label": "Tradesperson placement target" },
       { "type": "text", "id": "stat_target_label", "label": "Target label", "default": "Tradesperson placement target" },
       { "type": "text", "id": "stat_followup", "label": "Follow-up cadence", "default": "30 / 90" },
       { "type": "text", "id": "stat_followup_label", "label": "Follow-up label", "default": "Day follow-ups after placement" }

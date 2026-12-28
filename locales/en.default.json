@@ -121,7 +121,7 @@
   },
   "stats": {
     "pending": "Figure pending",
-    "pending_note": "This number is supplied by the client and is not published yet."
+    "pending_note": "This number is not published yet."
   },
   "jobs": {
     "title": "Open jobs",
